@@ -30,7 +30,7 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 export default function MarketPricePage() {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const [forecast, setForecast] = useState<MarketPriceForecastOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isReadingAloud, setIsReadingAloud] = useState(false);
@@ -56,7 +56,8 @@ export default function MarketPricePage() {
     try {
       const result = await getMarketPriceForecast({
           ...values,
-          currentDate: format(values.currentDate, 'yyyy-MM-dd')
+          currentDate: format(values.currentDate, 'yyyy-MM-dd'),
+          language: language,
       });
       setForecast(result);
     } catch (error) {
@@ -79,7 +80,7 @@ export default function MarketPricePage() {
 
     setIsReadingAloud(true);
     try {
-        const textToRead = `Price prediction for ${form.getValues('crop')} in ${form.getValues('location')} on ${format(form.getValues('currentDate'), 'MMMM do, yyyy')}. Forecast: ${forecast.forecast}. Reasoning: ${forecast.factors}.`;
+        const textToRead = `${t('marketPrice.result.titleForSpeech', { crop: form.getValues('crop'), location: form.getValues('location'), date: format(form.getValues('currentDate'), 'MMMM do, yyyy') })}. ${t('marketPrice.result.forecast')}: ${forecast.forecast}. ${t('marketPrice.result.reasoning')}: ${forecast.factors}.`;
         const { audioDataUri } = await textToSpeech({ text: textToRead });
         const audio = new Audio(audioDataUri);
         setAudioPlayer(audio);

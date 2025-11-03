@@ -95,12 +95,12 @@
         "description": "ಪ್ರಯೋಜನಕಾರಿ ಸರ್ಕಾರಿ ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ಅನ್ವೇಷಿಸಿ."
       },
       "cropHealthDiagnosis": {
-        "title": "ಬೆಳೆ ಆರೋಗ್ಯ నిర్ధారణ",
+        "title": "ಬೆಳೆ ಆರೋಗ್ಯ ನಿರ್ಧರಣ",
         "description": "AI ಮೂಲಕ ಸಸ್ಯ ಸಮಸ್ಯೆಗಳನ್ನು ಪತ್ತೆ ಮಾಡಿ."
       },
       "aiFarmingTips": {
         "title": "AI ಕೃಷಿ ಸಲಹೆಗಳು",
-        "description": "ನಿಮ್ಮ ખેતર ಹಂತಕ್ಕೆ AI ಸಲಹೆ."
+        "description": "ನಿಮ್ಮ ಕೃಷಿ ಹಂತಕ್ಕೆ AI ಸಲಹೆ."
       },
       "subsidyFinder": {
         "title": "ಸಬ್ಸಿಡಿ ಫೈಂಡರ್",
@@ -132,7 +132,9 @@
       "reading": "ಓದಲಾಗುತ್ತಿದೆ...",
       "priceUnit": "ಪ್ರತಿ ಕ್ವಿಂಟಾಲ್‌ಗೆ",
       "reasoning": "ಕಾರಣ:",
-      "confidence": "ವಿಶ್ವಾಸ:"
+      "confidence": "ವಿಶ್ವಾಸ:",
+      "titleForSpeech": "{{location}} ನಲ್ಲಿ {{crop}} ಬೆಳೆಗೆ {{date}} ರಂದು ಬೆಲೆ ಮುನ್ಸೂಚನೆ",
+      "forecast": "ಮುನ್ಸೂಚನೆ"
     }
   }
 }

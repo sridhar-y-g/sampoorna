@@ -132,7 +132,9 @@
       "reading": "Reading...",
       "priceUnit": "per quintal",
       "reasoning": "Reasoning:",
-      "confidence": "Confidence:"
+      "confidence": "Confidence:",
+      "titleForSpeech": "Price prediction for {{crop}} in {{location}} on {{date}}",
+      "forecast": "Forecast"
     }
   }
 }

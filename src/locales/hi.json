@@ -100,7 +100,7 @@
       },
       "aiFarmingTips": {
         "title": "एआई खेती युक्तियाँ",
-        "description": "आपके खेत के चरण کے लिए एआई सलाह।"
+        "description": "आपके खेत के चरण के लिए एआई सलाह।"
       },
       "subsidyFinder": {
         "title": "सब्सिडी खोजक",
@@ -132,7 +132,9 @@
       "reading": "पढ़ रहा है...",
       "priceUnit": "प्रति क्विंटल",
       "reasoning": "तर्क:",
-      "confidence": "आत्मविश्वास:"
+      "confidence": "आत्मविश्वास:",
+      "titleForSpeech": "{{location}} में {{crop}} के लिए {{date}} को मूल्य भविष्यवाणी",
+      "forecast": "पूर्वानुमान"
     }
   }
 }

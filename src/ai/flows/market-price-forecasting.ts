@@ -14,6 +14,7 @@ const MarketPriceForecastInputSchema = z.object({
   crop: z.string().describe('The crop for which to forecast the market price.'),
   location: z.string().describe('The location where the crop is being grown.'),
   currentDate: z.string().describe('The current date.'),
+  language: z.string().describe('The language for the response (e.g., "en", "hi", "kn").'),
 });
 export type MarketPriceForecastInput = z.infer<typeof MarketPriceForecastInputSchema>;
 
@@ -35,6 +36,8 @@ const prompt = ai.definePrompt({
   prompt: `You are an AI assistant that provides future market price predictions for crops to help farmers make informed decisions.
 
   Based on the crop, location, and current date, provide a future market price forecast, a confidence level for the prediction, and factors influencing the prediction.
+
+  Respond entirely in the following language: {{{language}}}.
 
   Crop: {{{crop}}}
   Location: {{{location}}}
