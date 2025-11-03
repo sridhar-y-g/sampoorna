@@ -35,6 +35,11 @@ import {
     type FertilizerAdviceInput,
     type FertilizerAdviceOutput,
 } from '@/ai/flows/fertilizer-advisor';
+import {
+    getCropDamageAssessment as getCropDamageAssessmentFlow,
+    type CropDamageAssessmentInput,
+    type CropDamageAssessmentOutput,
+} from '@/ai/flows/crop-damage-assessment';
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
 
@@ -90,5 +95,13 @@ export async function getFertilizerAdvice(
 ): Promise<FertilizerAdviceOutput> {
     const result = await getFertilizerAdviceFlow(input);
     revalidatePath('/fertilizers');
+    return result;
+}
+
+export async function getCropDamageAssessment(
+    input: CropDamageAssessmentInput,
+): Promise<CropDamageAssessmentOutput> {
+    const result = await getCropDamageAssessmentFlow(input);
+    revalidatePath('/crop-insurance');
     return result;
 }

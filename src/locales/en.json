@@ -364,5 +364,49 @@
       "generalNotes": "General Notes",
       "disclaimer": "These AI-generated recommendations are for guidance. Always perform a soil test for accurate needs and consult local agricultural experts."
     }
+  },
+  "cropInsurance": {
+    "pageTitle": "AI Crop Insurance Assessment",
+    "pageDescription": "Get a preliminary AI-powered damage assessment for your insured crops.",
+    "form": {
+      "title": "Submit a Damage Claim",
+      "description": "Provide details about the incident to get a preliminary damage assessment.",
+      "cropType": {
+        "label": "Crop Type",
+        "placeholder": "e.g., Rice, Wheat",
+        "validation": "Crop type is required."
+      },
+      "location": {
+        "label": "Location of Farm",
+        "placeholder": "e.g., Mandya, Karnataka",
+        "validation": "Location is required."
+      },
+      "incidentDate": {
+        "label": "Date of Incident",
+        "placeholder": "Pick a date",
+        "validation": "Date of incident is required."
+      },
+      "incidentDescription": {
+        "label": "Describe the Incident",
+        "placeholder": "e.g., Heavy rainfall and flooding for 3 days",
+        "validation": "Please describe the incident (min 10 characters)."
+      },
+      "submitButton": "Get Assessment",
+      "loadingButton": "Assessing Damage..."
+    },
+    "loading": "AI is analyzing simulated satellite and weather data for your assessment...",
+    "result": {
+      "title": "Preliminary Damage Assessment",
+      "readAloud": "Read Aloud",
+      "reading": "Reading...",
+      "estimatedDamage": "Estimated Damage",
+      "confidence": "Confidence",
+      "assessmentSummary": {
+        "title": "Assessment Summary"
+      },
+      "nextSteps": {
+        "title": "Recommended Next Steps"
+      }
+    }
   }
 }
