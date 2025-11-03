@@ -24,11 +24,8 @@ export const NAV_LINKS = [
   { href: '/subsidy-finder', label: 'Subsidy Finder', icon: HandCoins },
   { href: '/fertilizers', label: 'Fertilizers', icon: TestTube },
   { href: '/crop-insurance', label: 'Crop Insurance', icon: ShieldCheck },
+  { href: '/manage-applications', label: 'Manage Applications', icon: Briefcase },
 ];
-
-export const ADMIN_LINKS = [
-    { href: '/manage-applications', label: 'Manage Applications', icon: Briefcase },
-]
 
 export const FARMING_STAGES = ['Planting', 'Growing', 'Flowering', 'Harvesting'];
 export const LOCATIONS = ['Mandya', 'Mysuru', 'Bengaluru', 'Hubballi', 'Mangaluru', 'Belagavi'];

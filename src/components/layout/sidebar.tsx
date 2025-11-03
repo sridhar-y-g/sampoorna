@@ -1,3 +1,4 @@
+
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -9,7 +10,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
-import { NAV_LINKS, ADMIN_LINKS } from '@/lib/constants';
+import { NAV_LINKS } from '@/lib/constants';
 import { LeafIcon } from '../icons';
 import { cn } from '@/lib/utils';
 import { Separator } from '../ui/separator';
@@ -45,29 +46,6 @@ export function AppSidebar() {
               <TooltipContent side="right">{link.label}</TooltipContent>
             </Tooltip>
           ))}
-        </nav>
-        <div className='px-2 my-4'>
-            <Separator className="bg-sidebar-border" />
-        </div>
-        <div className="px-2 mb-4 text-xs font-medium text-muted-foreground text-center">Admin</div>
-        <nav className="flex flex-col items-center gap-4 px-2">
-            {ADMIN_LINKS.map((link) => (
-                <Tooltip key={link.href}>
-                <TooltipTrigger asChild>
-                    <Link
-                    href={link.href}
-                    className={cn(
-                        'flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-8 md:w-8',
-                        pathname.startsWith(link.href) && 'bg-accent text-accent-foreground'
-                    )}
-                    >
-                    <link.icon className="h-5 w-5" />
-                    <span className="sr-only">{link.label}</span>
-                    </Link>
-                </TooltipTrigger>
-                <TooltipContent side="right">{link.label}</TooltipContent>
-                </Tooltip>
-            ))}
         </nav>
         <nav className="mt-auto flex flex-col items-center gap-4 px-2 sm:py-5">
           <Tooltip>
