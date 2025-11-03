@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import {
   ArrowUpRight,
@@ -55,7 +56,7 @@ export default function Dashboard() {
     { href: "/market-price", title: "Market Prices", description: "Get price forecasts for your produce.", icon: featureLinks.find(l => l.href === '/market-price')?.icon },
     { href: "/weather-advisory", title: "Weather Advisory", description: "Stay updated on weather conditions.", icon: featureLinks.find(l => l.href === '/weather-advisory')?.icon },
     { href: "/schemes", title: "Government Schemes", description: "Discover beneficial government programs.", icon: featureLinks.find(l => l.href === '/schemes')?.icon },
-    { href: "/crop-health", title: "Crop Health Diagnosis", description: "Diagnose plant issues with AI.", icon: featureLinks.find(l => l.href === '/crop-health')?.icon },
+    { href: "/crop-diagnosis", title: "Crop Health Diagnosis", description: "Diagnose plant issues with AI.", icon: featureLinks.find(l => l.href === '/crop-diagnosis')?.icon },
     { href: "/farming-tips", title: "AI Farming Tips", description: "AI advice for your farm stage.", icon: featureLinks.find(l => l.href === '/farming-tips')?.icon },
     { href: "/subsidy-finder", title: "Subsidy Finder", description: "AI search for govt. subsidies.", icon: featureLinks.find(l => l.href === '/subsidy-finder')?.icon },
     { href: "/fertilizers", title: "AI Fertilizer Advisor & Info", description: "AI fertilizer advice & general info.", icon: featureLinks.find(l => l.href === '/fertilizers')?.icon },

@@ -1,3 +1,4 @@
+
 import {
   Banknote,
   CloudSun,
@@ -18,7 +19,7 @@ export const NAV_LINKS = [
   { href: '/market-price', label: 'Market Prices', icon: LineChart },
   { href: '/weather-advisory', label: 'Weather Advisory', icon: CloudSun },
   { href: '/schemes', label: 'Govt. Schemes', icon: ScrollText },
-  { href: '/crop-health', label: 'Crop Health', icon: HeartPulse },
+  { href: '/crop-diagnosis', label: 'Crop Diagnosis', icon: HeartPulse },
   { href: '/farming-tips', label: 'Farming Tips', icon: Wheat },
   { href: '/subsidy-finder', label: 'Subsidy Finder', icon: HandCoins },
   { href: '/fertilizers', label: 'Fertilizers', icon: TestTube },
