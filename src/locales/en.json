@@ -77,6 +77,22 @@
       "details": "A slight chance of showers, mainly in the afternoons. Total weekly rainfall is expected to be less than half an inch."
     },
     "viewDetails": "View Details",
+    "articles": {
+      "title": "Latest Articles & News",
+      "readMore": "Read More",
+      "article1": {
+        "title": "5 Tips for Sustainable Farming",
+        "description": "Learn how to implement sustainable practices on your farm to improve soil health and increase long-term profitability."
+      },
+      "article2": {
+        "title": "The Future of Agri-Tech",
+        "description": "Discover how new technologies like drones and AI are revolutionizing agriculture and helping farmers increase yields."
+      },
+      "article3": {
+        "title": "Understanding Government Schemes",
+        "description": "A deep dive into the latest government programs designed to support farmers and boost the agricultural sector."
+      }
+    },
     "cards": {
       "cropLoans": {
         "title": "Crop Loans",

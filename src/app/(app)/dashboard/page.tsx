@@ -2,9 +2,11 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   ArrowUpRight,
   Home,
+  Newspaper,
   Sun,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -19,6 +21,7 @@ import { NAV_LINKS } from '@/lib/constants';
 import { useState, useEffect } from 'react';
 import { format } from 'date-fns';
 import { useTranslation } from '@/hooks/use-translation';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const featureLinks = NAV_LINKS.filter(link => link.href !== '/dashboard');
 
@@ -69,6 +72,70 @@ const WeatherWidget = () => {
   );
 };
 
+const ArticlesWidget = () => {
+    const { t } = useTranslation();
+
+    const articles = [
+        {
+            id: 'article-1',
+            titleKey: 'dashboard.articles.article1.title',
+            descriptionKey: 'dashboard.articles.article1.description',
+            image: PlaceHolderImages.find(img => img.id === 'article-1')?.imageUrl || '',
+            imageHint: 'farmer field',
+            link: '#'
+        },
+        {
+            id: 'article-2',
+            titleKey: 'dashboard.articles.article2.title',
+            descriptionKey: 'dashboard.articles.article2.description',
+            image: PlaceHolderImages.find(img => img.id === 'article-2')?.imageUrl || '',
+            imageHint: 'agriculture technology',
+            link: '#'
+        },
+        {
+            id: 'article-3',
+            titleKey: 'dashboard.articles.article3.title',
+            descriptionKey: 'dashboard.articles.article3.description',
+            image: PlaceHolderImages.find(img => img.id === 'article-3')?.imageUrl || '',
+            imageHint: 'sustainable farming',
+            link: '#'
+        },
+    ];
+
+    return (
+        <Card className="mb-8">
+            <CardHeader>
+                <div className="flex items-center gap-3">
+                    <Newspaper className="h-6 w-6 text-primary" />
+                    <CardTitle className="font-headline text-2xl text-primary">{t('dashboard.articles.title')}</CardTitle>
+                </div>
+            </CardHeader>
+            <CardContent>
+                <div className="grid gap-6 md:grid-cols-3">
+                    {articles.map(article => (
+                        <div key={article.id} className="group relative">
+                            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
+                                <Image
+                                    src={article.image}
+                                    alt={t(article.titleKey)}
+                                    fill
+                                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                                    data-ai-hint={article.imageHint}
+                                />
+                            </div>
+                            <h3 className="mt-4 font-semibold text-lg">{t(article.titleKey)}</h3>
+                            <p className="mt-1 text-sm text-muted-foreground">{t(article.descriptionKey)}</p>
+                            <Link href={article.link} className="mt-2 inline-flex items-center text-sm font-semibold text-primary hover:underline">
+                                {t('dashboard.articles.readMore')} <ArrowUpRight className="ml-1 h-4 w-4" />
+                            </Link>
+                        </div>
+                    ))}
+                </div>
+            </CardContent>
+        </Card>
+    );
+}
+
 
 export default function Dashboard() {
   const { t } = useTranslation();
@@ -89,6 +156,7 @@ export default function Dashboard() {
     <>
       <WelcomeHeader />
       <WeatherWidget />
+      <ArticlesWidget />
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {cards.map((card) => {
           const Icon = card.icon;
