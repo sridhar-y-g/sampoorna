@@ -36,9 +36,10 @@ const WelcomeHeader = () => (
 );
 
 const WeatherWidget = () => {
-  const [now, setNow] = useState(new Date());
+  const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
+    setNow(new Date());
     const timer = setInterval(() => {
       setNow(new Date());
     }, 1000);
@@ -49,8 +50,8 @@ const WeatherWidget = () => {
     <Card className="mb-8 bg-accent/50 border-accent">
         <CardContent className="pt-6 flex items-center gap-6">
             <div className="text-center">
-                <div className="font-bold text-lg">{format(now, 'eeee, MMMM d, yyyy')}</div>
-                <div className="text-5xl font-bold text-primary">{format(now, 'hh:mm:ss a')}</div>
+                <div className="font-bold text-lg">{now ? format(now, 'eeee, MMMM d, yyyy') : 'Loading...'}</div>
+                <div className="text-5xl font-bold text-primary">{now ? format(now, 'hh:mm:ss a') : '...'}</div>
             </div>
             <div className="flex-1 flex items-center gap-4">
                 <Sun className="h-12 w-12 text-yellow-500" />
