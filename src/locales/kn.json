@@ -117,7 +117,7 @@
     "pageDescription": "ನಿಮ್ಮ ಬೆಳೆಗೆ ಮಾರುಕಟ್ಟೆ ಬೆಲೆಯನ್ನು ಊಹಿಸಲು ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ.",
     "form": {
       "cropName": "ಬೆಳೆಯ ಹೆಸರು",
-      "selectCrop": "ಬೆಳೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+      "enterCrop": "ಉದಾ., ಭತ್ತ, ಗೋಧಿ",
       "marketLocation": "ಮಾರುಕಟ್ಟೆ ಸ್ಥಳ",
       "selectLocation": "ಸ್ಥಳವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
       "predictionDate": "ಊಹೆಯ ದಿನಾಂಕ",

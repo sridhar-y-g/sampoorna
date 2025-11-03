@@ -117,7 +117,7 @@
     "pageDescription": "Enter details to predict the market price for your crop.",
     "form": {
       "cropName": "Crop Name",
-      "selectCrop": "Select a crop",
+      "enterCrop": "e.g., Rice, Wheat",
       "marketLocation": "Market Location",
       "selectLocation": "Select a location",
       "predictionDate": "Date for Prediction",

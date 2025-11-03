@@ -9,7 +9,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { PageHeader } from '@/components/page-header';
 import { getMarketPriceForecast, textToSpeech } from '@/lib/actions';
-import { CROPS, LOCATIONS } from '@/lib/constants';
+import { LOCATIONS } from '@/lib/constants';
 import { Loader2, LineChart, CalendarIcon, Volume2, Waves } from 'lucide-react';
 import type { MarketPriceForecastOutput } from '@/ai/flows/market-price-forecasting';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -18,9 +18,10 @@ import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { LineChartIcon } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
+import { Input } from '@/components/ui/input';
 
 const formSchema = z.object({
-  crop: z.string().min(1, 'Please select a crop.'),
+  crop: z.string().min(2, 'Crop name must be at least 2 characters.'),
   location: z.string().min(1, 'Please select a location.'),
   currentDate: z.date({
     required_error: 'A date for prediction is required.',
@@ -111,20 +112,9 @@ export default function MarketPricePage() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>{t('marketPrice.form.cropName')}</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                          <SelectTrigger>
-                            <SelectValue placeholder={t('marketPrice.form.selectCrop')} />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          {CROPS.map((crop) => (
-                            <SelectItem key={crop} value={crop}>
-                              {crop}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                      <FormControl>
+                        <Input placeholder={t('marketPrice.form.enterCrop')} {...field} />
+                      </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}

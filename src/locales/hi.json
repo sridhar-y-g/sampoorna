@@ -117,7 +117,7 @@
     "pageDescription": "अपनी फसल के लिए बाजार मूल्य की भविष्यवाणी करने के लिए विवरण दर्ज करें।",
     "form": {
       "cropName": "फसल का नाम",
-      "selectCrop": "एक फसल चुनें",
+      "enterCrop": "उदा., चावल, गेहूँ",
       "marketLocation": "बाजार का स्थान",
       "selectLocation": "एक स्थान चुनें",
       "predictionDate": "भविष्यवाणी के लिए तिथि",
