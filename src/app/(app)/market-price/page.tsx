@@ -17,6 +17,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { LineChartIcon } from 'lucide-react';
+import { useTranslation } from '@/hooks/use-translation';
 
 const formSchema = z.object({
   crop: z.string().min(1, 'Please select a crop.'),
@@ -29,6 +30,7 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 export default function MarketPricePage() {
+  const { t } = useTranslation();
   const [forecast, setForecast] = useState<MarketPriceForecastOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isReadingAloud, setIsReadingAloud] = useState(false);
@@ -92,8 +94,8 @@ export default function MarketPricePage() {
   return (
     <>
       <PageHeader
-        title="Get Market Price Forecast"
-        description="Enter details to predict the market price for your crop."
+        title={t('marketPrice.pageTitle')}
+        description={t('marketPrice.pageDescription')}
       />
       <div className="grid gap-8 md:grid-cols-1">
         <Card className="max-w-3xl mx-auto w-full">
@@ -107,11 +109,11 @@ export default function MarketPricePage() {
                   name="crop"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Crop Name</FormLabel>
+                      <FormLabel>{t('marketPrice.form.cropName')}</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select a crop" />
+                            <SelectValue placeholder={t('marketPrice.form.selectCrop')} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -131,11 +133,11 @@ export default function MarketPricePage() {
                   name="location"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Market Location</FormLabel>
+                      <FormLabel>{t('marketPrice.form.marketLocation')}</FormLabel>
                        <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select a location" />
+                            <SelectValue placeholder={t('marketPrice.form.selectLocation')} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -155,7 +157,7 @@ export default function MarketPricePage() {
                   name="currentDate"
                   render={({ field }) => (
                     <FormItem className="flex flex-col">
-                      <FormLabel>Date for Prediction</FormLabel>
+                      <FormLabel>{t('marketPrice.form.predictionDate')}</FormLabel>
                       <Popover>
                         <PopoverTrigger asChild>
                           <FormControl>
@@ -169,7 +171,7 @@ export default function MarketPricePage() {
                               {field.value ? (
                                 format(field.value, "PPP")
                               ) : (
-                                <span>Pick a date</span>
+                                <span>{t('marketPrice.form.pickDate')}</span>
                               )}
                               <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                             </Button>
@@ -195,12 +197,12 @@ export default function MarketPricePage() {
                   {isLoading ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Forecasting...
+                      {t('marketPrice.form.loadingButton')}
                     </>
                   ) : (
                     <>
                         <LineChartIcon className="mr-2 h-5 w-5" />
-                        Predict Price
+                        {t('marketPrice.form.submitButton')}
                     </>
                   )}
                 </Button>
@@ -215,7 +217,7 @@ export default function MarketPricePage() {
               <CardContent className="pt-6">
                 <div className="flex flex-col items-center justify-center space-y-4 min-h-[200px]">
                     <Loader2 className="h-12 w-12 animate-spin text-primary" />
-                    <p className="text-muted-foreground">Generating your forecast...</p>
+                    <p className="text-muted-foreground">{t('marketPrice.loading')}</p>
                 </div>
               </CardContent>
             </Card>
@@ -225,24 +227,24 @@ export default function MarketPricePage() {
                 <CardHeader>
                     <div className='flex justify-between items-center'>
                         <CardTitle className="font-headline text-xl text-green-800 flex items-center gap-2">
-                            <span className='font-sans text-2xl text-green-600'>$</span> Price Prediction Result
+                            <span className='font-sans text-2xl text-green-600'>$</span> {t('marketPrice.result.title')}
                         </CardTitle>
                         <Button variant="ghost" size="sm" onClick={handleReadAloud} disabled={isReadingAloud}>
                             {isReadingAloud ? <Waves className="mr-2 h-4 w-4 animate-pulse" /> : <Volume2 className="mr-2 h-4 w-4" />}
-                            {isReadingAloud ? 'Reading...' : 'Read Aloud'}
+                            {isReadingAloud ? t('marketPrice.result.reading') : t('marketPrice.result.readAloud')}
                         </Button>
                     </div>
                 </CardHeader>
               <CardContent className="space-y-6">
                 <div>
-                  <p className="text-4xl font-bold text-gray-800">{forecast.forecast} <span className="text-lg font-normal text-muted-foreground">per quintal</span></p>
+                  <p className="text-4xl font-bold text-gray-800">{forecast.forecast} <span className="text-lg font-normal text-muted-foreground">{t('marketPrice.result.priceUnit')}</span></p>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg">Reasoning:</h3>
+                  <h3 className="font-semibold text-lg">{t('marketPrice.result.reasoning')}</h3>
                   <p className='text-muted-foreground'>{forecast.factors}</p>
                 </div>
                 <div>
-                    <h3 className="font-semibold text-lg">Confidence:</h3>
+                    <h3 className="font-semibold text-lg">{t('marketPrice.result.confidence')}</h3>
                     <p className='text-muted-foreground'>{forecast.confidence}</p>
                 </div>
               </CardContent>

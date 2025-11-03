@@ -73,8 +73,8 @@
       "description": "Your agricultural dashboard for success."
     },
     "weather": {
-        "summary": "Highs in the low 80s Fahrenheit (around 27-28 degrees Celsius), lows in the mid-70s Fahrenheit (around 24-25 degrees Celsius)",
-        "details": "A slight chance of showers, mainly in the afternoons. Total weekly rainfall is expected to be less than half an inch."
+      "summary": "Highs in the low 80s Fahrenheit (around 27-28 degrees Celsius), lows in the mid-70s Fahrenheit (around 24-25 degrees Celsius)",
+      "details": "A slight chance of showers, mainly in the afternoons. Total weekly rainfall is expected to be less than half an inch."
     },
     "viewDetails": "View Details",
     "cards": {
@@ -110,6 +110,29 @@
         "title": "AI Fertilizer Advisor & Info",
         "description": "AI fertilizer advice & general info."
       }
+    }
+  },
+  "marketPrice": {
+    "pageTitle": "Get Market Price Forecast",
+    "pageDescription": "Enter details to predict the market price for your crop.",
+    "form": {
+      "cropName": "Crop Name",
+      "selectCrop": "Select a crop",
+      "marketLocation": "Market Location",
+      "selectLocation": "Select a location",
+      "predictionDate": "Date for Prediction",
+      "pickDate": "Pick a date",
+      "submitButton": "Predict Price",
+      "loadingButton": "Forecasting..."
+    },
+    "loading": "Generating your forecast...",
+    "result": {
+      "title": "Price Prediction Result",
+      "readAloud": "Read Aloud",
+      "reading": "Reading...",
+      "priceUnit": "per quintal",
+      "reasoning": "Reasoning:",
+      "confidence": "Confidence:"
     }
   }
 }
