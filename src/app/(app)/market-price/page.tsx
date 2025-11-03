@@ -9,14 +9,13 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { PageHeader } from '@/components/page-header';
 import { getMarketPriceForecast } from '@/lib/actions';
-import { CROPS } from '@/lib/constants';
-import { Input } from '@/components/ui/input';
+import { CROPS, LOCATIONS } from '@/lib/constants';
 import { Loader2 } from 'lucide-react';
 import type { MarketPriceForecastOutput } from '@/ai/flows/market-price-forecasting';
 
 const formSchema = z.object({
   crop: z.string().min(1, 'Please select a crop.'),
-  location: z.string().min(2, 'Location is required.'),
+  location: z.string().min(1, 'Please select a location.'),
   currentDate: z.string(),
 });
 
@@ -95,10 +94,21 @@ export default function MarketPricePage() {
                   name="location"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Location (e.g., your district)</FormLabel>
-                      <FormControl>
-                        <Input placeholder="E.g., Mandya" {...field} />
-                      </FormControl>
+                      <FormLabel>Location</FormLabel>
+                       <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select a location" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {LOCATIONS.map((location) => (
+                            <SelectItem key={location} value={location}>
+                              {location}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                       <FormMessage />
                     </FormItem>
                   )}
