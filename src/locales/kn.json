@@ -443,5 +443,35 @@
       "dark": "ಡಾರ್ಕ್",
       "system": "ಸಿಸ್ಟಮ್"
     }
+  },
+  "manageApplications": {
+    "pageTitle": "ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸಿ",
+    "pageDescription": "ಸಾಲ ಮತ್ತು ಯೋಜನೆ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ವೀಕ್ಷಿಸಿ ಮತ್ತು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಿ.",
+    "submittedApplications": {
+      "title": "ಸಲ್ಲಿಸಿದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು",
+      "description": "ಎಲ್ಲಾ ಸಲ್ಲಿಸಿದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ನಿರ್ವಹಿಸಿ."
+    },
+    "table": {
+      "applicantName": "ಅರ್ಜಿದಾರರ ಹೆಸರು",
+      "schemeLoanName": "ಯೋಜನೆ/ಸಾಲದ ಹೆಸರು",
+      "type": "ಪ್ರಕಾರ",
+      "submissionDate": "ಸಲ್ಲಿಕೆ ದಿನಾಂಕ",
+      "status": "ಸ್ಥಿತಿ",
+      "actions": "ಕ್ರಿಯೆಗಳು"
+    },
+    "types": {
+      "loan": "ಸಾಲ",
+      "scheme": "ಯೋಜನೆ"
+    },
+    "statuses": {
+      "pending": "ಬಾಕಿ ಉಳಿದಿದೆ",
+      "approved": "ಅನುಮೋದಿಸಲಾಗಿದೆ",
+      "rejected": "ತಿರಸ್ಕರಿಸಲಾಗಿದೆ"
+    },
+    "actions": {
+      "approve": "ಅನುಮೋದಿಸಿ",
+      "reject": "ತಿರಸ್ಕರಿಸಿ",
+      "processed": "ಸಂಸ್ಕರಿಸಲಾಗಿದೆ"
+    }
   }
 }

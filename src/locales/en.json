@@ -443,5 +443,35 @@
       "dark": "Dark",
       "system": "System"
     }
+  },
+  "manageApplications": {
+    "pageTitle": "Manage Applications",
+    "pageDescription": "View and process loan and scheme applications.",
+    "submittedApplications": {
+      "title": "Submitted Applications",
+      "description": "Review and manage all submitted applications."
+    },
+    "table": {
+      "applicantName": "Applicant Name",
+      "schemeLoanName": "Scheme/Loan Name",
+      "type": "Type",
+      "submissionDate": "Submission Date",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "types": {
+      "loan": "Loan",
+      "scheme": "Scheme"
+    },
+    "statuses": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "actions": {
+      "approve": "Approve",
+      "reject": "Reject",
+      "processed": "Processed"
+    }
   }
 }

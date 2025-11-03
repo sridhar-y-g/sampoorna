@@ -443,5 +443,35 @@
       "dark": "डार्क",
       "system": "सिस्टम"
     }
+  },
+  "manageApplications": {
+    "pageTitle": "आवेदन प्रबंधित करें",
+    "pageDescription": "ऋण और योजना आवेदनों को देखें और संसाधित करें।",
+    "submittedApplications": {
+      "title": "प्रस्तुत आवेदन",
+      "description": "सभी प्रस्तुत आवेदनों की समीक्षा करें और प्रबंधित करें।"
+    },
+    "table": {
+      "applicantName": "आवेदक का नाम",
+      "schemeLoanName": "योजना/ऋण का नाम",
+      "type": "प्रकार",
+      "submissionDate": "प्रस्तुत करने की तिथि",
+      "status": "स्थिति",
+      "actions": "कार्रवाइयाँ"
+    },
+    "types": {
+      "loan": "ऋण",
+      "scheme": "योजना"
+    },
+    "statuses": {
+      "pending": "लंबित",
+      "approved": "स्वीकृत",
+      "rejected": "अस्वीकृत"
+    },
+    "actions": {
+      "approve": "स्वीकृत करें",
+      "reject": "अस्वीकार करें",
+      "processed": "संसाधित"
+    }
   }
 }
