@@ -14,10 +14,14 @@ export function LeafIcon(props: SVGProps<SVGSVGElement>) {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <path d="M11 20A7 7 0 0 1 4 13V8a5 5 0 0 1 5-5h1" />
-      <path d="M11 20v-1a2 2 0 0 0-2-2H4" />
-      <path d="M15 8a5 5 0 0 1 5 5v5" />
-      <path d="M15 8a2 2 0 0 0-2 2v10" />
+      <path d="M12 2v2" />
+      <path d="M12 8v2" />
+      <path d="M12 14v2" />
+      <path d="M12 20v2" />
+      <path d="M18 12h2" />
+      <path d="M14 12h2" />
+      <path d="M8 12h2" />
+      <path d="M2 12h2" />
     </svg>
   );
 }
