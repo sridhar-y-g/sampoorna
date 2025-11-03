@@ -28,6 +28,9 @@ export function LanguageSwitcher() {
         <DropdownMenuItem onClick={() => setLanguage('hi')}>
           हिन्दी (Hindi)
         </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setLanguage('kn')}>
+          ಕನ್ನಡ (Kannada)
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

@@ -3,8 +3,9 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import en from '@/locales/en.json';
 import hi from '@/locales/hi.json';
+import kn from '@/locales/kn.json';
 
-type Language = 'en' | 'hi';
+type Language = 'en' | 'hi' | 'kn';
 
 interface LanguageContextType {
   language: Language;
@@ -12,7 +13,7 @@ interface LanguageContextType {
   translations: any;
 }
 
-const translations = { en, hi };
+const translations = { en, hi, kn };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
@@ -22,7 +23,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const savedLanguage = localStorage.getItem('language') as Language;
-    if (savedLanguage && ['en', 'hi'].includes(savedLanguage)) {
+    if (savedLanguage && ['en', 'hi', 'kn'].includes(savedLanguage)) {
       setLanguage(savedLanguage);
     }
   }, []);
