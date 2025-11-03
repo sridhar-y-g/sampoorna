@@ -1,9 +1,9 @@
 export type Scheme = {
   id: string;
-  title: string;
-  description: string;
-  eligibility: string;
-  benefits: string[];
+  titleKey: string;
+  descriptionKey: string;
+  eligibilityKey: string;
+  benefitsKey: string;
   image: string;
   officialLink: string;
 };
