@@ -7,3 +7,4 @@ import '@/ai/flows/subsidy-finder.ts';
 import '@/ai/flows/market-price-forecasting.ts';
 import '@/ai/flows/text-to-speech.ts';
 import '@/ai/flows/farming-tips.ts';
+import '@/ai/flows/fertilizer-advisor.ts';

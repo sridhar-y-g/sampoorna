@@ -329,5 +329,40 @@
     "result": {
       "title": "Applicable Subsidies Found"
     }
+  },
+  "fertilizerAdvisor": {
+    "pageTitle": "AI Fertilizer Advisor",
+    "pageDescription": "Get personalized AI fertilizer recommendations for your farm.",
+    "form": {
+      "title": "Get Fertilizer Advice",
+      "description": "Provide details about your crop and farm to receive tailored advice.",
+      "cropName": {
+        "label": "Crop Name",
+        "placeholder": "E.g., Mango, Cotton, Sugarcane",
+        "validation": "Crop name is required."
+      },
+      "farmingStage": {
+        "label": "Current Farming Stage",
+        "placeholder": "Select a stage",
+        "validation": "Please select a farming stage."
+      },
+      "soilType": {
+        "label": "Soil Type (Optional)",
+        "placeholder": "E.g., Red, Black, Alluvial"
+      },
+      "submitButton": "Get Advice",
+      "loadingButton": "Generating..."
+    },
+    "loading": "AI is preparing your fertilizer recommendations...",
+    "result": {
+      "title": "Fertilizer Recommendations",
+      "readAloud": "Read Aloud",
+      "reading": "Reading...",
+      "whyRecommended": "Why this is recommended:",
+      "applicationGuidance": "Application Guidance:",
+      "typicalAmount": "Typical Amount:",
+      "generalNotes": "General Notes",
+      "disclaimer": "These AI-generated recommendations are for guidance. Always perform a soil test for accurate needs and consult local agricultural experts."
+    }
   }
 }

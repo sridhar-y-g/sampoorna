@@ -30,6 +30,11 @@ import {
     type FarmingTipsInput,
     type FarmingTipsOutput,
 } from '@/ai/flows/farming-tips';
+import {
+    getFertilizerAdvice as getFertilizerAdviceFlow,
+    type FertilizerAdviceInput,
+    type FertilizerAdviceOutput,
+} from '@/ai/flows/fertilizer-advisor';
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
 
@@ -77,5 +82,13 @@ export async function getFarmingTips(
 ): Promise<FarmingTipsOutput> {
     const result = await getFarmingTipsFlow(input);
     revalidatePath('/farming-tips');
+    return result;
+}
+
+export async function getFertilizerAdvice(
+    input: FertilizerAdviceInput,
+): Promise<FertilizerAdviceOutput> {
+    const result = await getFertilizerAdviceFlow(input);
+    revalidatePath('/fertilizers');
     return result;
 }
