@@ -11,23 +11,23 @@ export function DynamicHeader() {
     setIsClient(true);
   }, []);
 
+  if (!isClient) {
+    return (
+        <>
+            <div className="h-10 w-10" />
+            <div className="ml-4">
+                <div className="h-9 w-9 rounded-full bg-muted" />
+            </div>
+        </>
+    );
+  }
+
   return (
     <>
-      {isClient ? (
-        <>
-          <LanguageSwitcher />
-          <div className="ml-4">
-            <UserNav />
-          </div>
-        </>
-      ) : (
-        <>
-          <div className="h-10 w-10" />
-          <div className="ml-4">
-            <div className="h-9 w-9 rounded-full bg-muted" />
-          </div>
-        </>
-      )}
+      <LanguageSwitcher />
+      <div className="ml-4">
+        <UserNav />
+      </div>
     </>
   );
 }
