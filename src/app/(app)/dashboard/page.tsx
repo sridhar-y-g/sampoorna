@@ -1,4 +1,6 @@
 
+'use client';
+
 import Link from 'next/link';
 import {
   ArrowUpRight,
@@ -14,6 +16,8 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { NAV_LINKS } from '@/lib/constants';
+import { useState, useEffect } from 'react';
+import { format } from 'date-fns';
 
 const featureLinks = NAV_LINKS.filter(link => link.href !== '/dashboard');
 
@@ -31,12 +35,22 @@ const WelcomeHeader = () => (
     </div>
 );
 
-const WeatherWidget = () => (
+const WeatherWidget = () => {
+  const [now, setNow] = useState(new Date());
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setNow(new Date());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
     <Card className="mb-8 bg-accent/50 border-accent">
         <CardContent className="pt-6 flex items-center gap-6">
             <div className="text-center">
-                <div className="font-bold text-lg">Thursday, September 11, 2025</div>
-                <div className="text-5xl font-bold text-primary">07:44 PM</div>
+                <div className="font-bold text-lg">{format(now, 'eeee, MMMM d, yyyy')}</div>
+                <div className="text-5xl font-bold text-primary">{format(now, 'hh:mm:ss a')}</div>
             </div>
             <div className="flex-1 flex items-center gap-4">
                 <Sun className="h-12 w-12 text-yellow-500" />
@@ -47,7 +61,8 @@ const WeatherWidget = () => (
             </div>
         </CardContent>
     </Card>
-);
+  );
+};
 
 
 export default function Dashboard() {
