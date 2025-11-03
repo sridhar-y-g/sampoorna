@@ -10,6 +10,13 @@ import { diagnoseCropHealth } from '@/lib/actions';
 import { Loader2, Upload } from 'lucide-react';
 import type { DiagnoseCropHealthOutput } from '@/ai/flows/crop-health-diagnosis';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { HeartPulse } from 'lucide-react';
+
+const PageHeaderIcon = () => (
+    <div className="bg-accent rounded-full p-3 mr-4">
+        <HeartPulse className="h-6 w-6 text-primary" />
+    </div>
+);
 
 export default function CropDiagnosisPage() {
   const [diagnosis, setDiagnosis] = useState<DiagnoseCropHealthOutput | null>(null);
@@ -63,7 +70,9 @@ export default function CropDiagnosisPage() {
       <PageHeader
         title="AI Crop Health Diagnosis"
         description="Upload a photo of an ailing plant for an AI diagnosis."
-      />
+      >
+        <PageHeaderIcon />
+      </PageHeader>
       <div className="grid gap-8 md:grid-cols-2">
         <Card>
           <CardHeader>

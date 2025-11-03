@@ -1,23 +1,10 @@
 import Link from 'next/link';
 import {
-  Home,
-  LineChart,
   Menu,
-  Package,
-  Package2,
   Search,
-  ShoppingCart,
-  Users,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -34,7 +21,7 @@ import { LeafIcon } from '../icons';
 
 export function AppHeader() {
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
       <Sheet>
         <SheetTrigger asChild>
           <Button size="icon" variant="outline" className="sm:hidden">
@@ -46,7 +33,7 @@ export function AppHeader() {
           <nav className="grid gap-6 text-lg font-medium">
             <Link
               href="#"
-              className="group flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:text-base"
+              className="group flex h-10 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:text-base"
             >
               <LeafIcon className="h-5 w-5 transition-all group-hover:scale-110" />
               <span className="sr-only">Sampoorna Krishi</span>
@@ -64,15 +51,21 @@ export function AppHeader() {
           </nav>
         </SheetContent>
       </Sheet>
-      <div className="relative flex-1 md:grow-0">
+      <div className="hidden md:flex items-center gap-2">
+        <LeafIcon className="h-7 w-7 text-primary" />
+        <h1 className="text-xl font-headline font-bold text-primary">
+            Sampoorna Krishi
+        </h1>
+      </div>
+      <div className="relative flex-1 md:grow-0 ml-auto">
         <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
         <Input
           type="search"
-          placeholder="Search..."
+          placeholder="Search features, schemes..."
           className="w-full rounded-lg bg-background pl-8 md:w-[200px] lg:w-[336px]"
         />
       </div>
-      <div className="ml-auto">
+      <div className="ml-4">
         <UserNav />
       </div>
     </header>

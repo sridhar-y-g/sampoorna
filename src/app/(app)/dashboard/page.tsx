@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import {
   ArrowUpRight,
+  Home,
+  Sun,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -11,39 +13,85 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { NAV_LINKS } from '@/lib/constants';
-import { PageHeader } from '@/components/page-header';
+
+const featureLinks = NAV_LINKS.filter(link => link.href !== '/dashboard');
+
+const WelcomeHeader = () => (
+    <div className="flex items-start gap-4 mb-8">
+        <div className="bg-accent rounded-full p-3">
+            <Home className="h-6 w-6 text-primary" />
+        </div>
+        <div>
+            <h1 className="font-headline text-3xl md:text-4xl font-bold tracking-tight text-primary">
+                Welcome, Farmer!
+            </h1>
+            <p className="mt-1 text-lg text-muted-foreground">Your agricultural dashboard for success.</p>
+        </div>
+    </div>
+);
+
+const WeatherWidget = () => (
+    <Card className="mb-8 bg-accent/50 border-accent">
+        <CardContent className="pt-6 flex items-center gap-6">
+            <div className="text-center">
+                <div className="font-bold text-lg">Thursday, September 11, 2025</div>
+                <div className="text-5xl font-bold text-primary">07:44 PM</div>
+            </div>
+            <div className="flex-1 flex items-center gap-4">
+                <Sun className="h-12 w-12 text-yellow-500" />
+                <div>
+                    <p className="font-semibold">Highs in the low 80s Fahrenheit (around 27-28 degrees Celsius), lows in the mid-70s Fahrenheit (around 24-25 degrees Celsius)</p>
+                    <p className="text-muted-foreground text-sm">A slight chance of showers, mainly in the afternoons. Total weekly rainfall is expected to be less than half an inch.</p>
+                </div>
+            </div>
+        </CardContent>
+    </Card>
+);
+
 
 export default function Dashboard() {
-  const featureLinks = NAV_LINKS.filter(link => link.href !== '/dashboard');
+  const cards = [
+    { href: "/crop-loans", title: "Crop Loans", description: "Explore loan options for your crops.", icon: featureLinks.find(l => l.href === '/crop-loans')?.icon },
+    { href: "/market-price", title: "Market Prices", description: "Get price forecasts for your produce.", icon: featureLinks.find(l => l.href === '/market-price')?.icon },
+    { href: "/weather-advisory", title: "Weather Advisory", description: "Stay updated on weather conditions.", icon: featureLinks.find(l => l.href === '/weather-advisory')?.icon },
+    { href: "/schemes", title: "Government Schemes", description: "Discover beneficial government programs.", icon: featureLinks.find(l => l.href === '/schemes')?.icon },
+    { href: "/crop-health", title: "Crop Health Diagnosis", description: "Diagnose plant issues with AI.", icon: featureLinks.find(l => l.href === '/crop-health')?.icon },
+    { href: "/farming-tips", title: "AI Farming Tips", description: "AI advice for your farm stage.", icon: featureLinks.find(l => l.href === '/farming-tips')?.icon },
+    { href: "/subsidy-finder", title: "Subsidy Finder", description: "AI search for govt. subsidies.", icon: featureLinks.find(l => l.href === '/subsidy-finder')?.icon },
+    { href: "/fertilizers", title: "AI Fertilizer Advisor & Info", description: "AI fertilizer advice & general info.", icon: featureLinks.find(l => l.href === '/fertilizers')?.icon },
+  ]
 
   return (
     <>
-      <PageHeader
-        title="Welcome, Farmer Kumar!"
-        description="Your personal hub for smart farming."
-      />
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {featureLinks.map((link) => (
-          <Card key={link.href} className="hover:shadow-lg transition-shadow duration-300">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-xl font-headline font-medium text-primary">
-                {link.label}
-              </CardTitle>
-              <link.icon className="h-6 w-6 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-sm text-muted-foreground mb-4">
-                Access the {link.label.toLowerCase()} tool.
-              </div>
-              <Button asChild size="sm" className="w-full sm:w-auto">
-                <Link href={link.href}>
-                  Go to {link.label}
-                  <ArrowUpRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-            </CardContent>
-          </Card>
-        ))}
+      <WelcomeHeader />
+      <WeatherWidget />
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {cards.map((card) => {
+          const Icon = card.icon;
+          return (
+            <Card key={card.href} className="hover:shadow-lg transition-shadow duration-300 flex flex-col">
+              <CardHeader>
+                <div className="flex items-center justify-between mb-2">
+                    <CardTitle className="text-xl font-headline font-medium text-primary">
+                        {card.title}
+                    </CardTitle>
+                    {Icon && <Icon className="h-6 w-6 text-muted-foreground" />}
+                </div>
+                <CardDescription className="text-sm text-muted-foreground">
+                    {card.description}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="mt-auto">
+                <Button asChild variant="outline" className="w-full group">
+                  <Link href={card.href}>
+                    View Details
+                    <ArrowUpRight className="ml-2 h-4 w-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
+          )
+        })}
       </div>
     </>
   );

@@ -8,7 +8,7 @@ import { LeafIcon } from '@/components/icons';
 export default function LoginPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
-      <Card className="w-full max-w-md mx-auto shadow-2xl">
+      <Card className="w-full max-w-md mx-auto shadow-2xl bg-card">
         <CardHeader className="space-y-1 text-center">
           <div className="flex justify-center items-center gap-2 mb-4">
             <LeafIcon className="h-8 w-8 text-primary" />
@@ -24,14 +24,14 @@ export default function LoginPage() {
         <CardContent className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
-            <Input id="email" type="email" placeholder="farmer@example.com" disabled />
+            <Input id="email" type="email" placeholder="farmer@example.com" value="farmer@example.com" readOnly />
           </div>
           <div className="space-y-2">
             <Label htmlFor="password">Password</Label>
-            <Input id="password" type="password" disabled />
+            <Input id="password" type="password" value="password" readOnly/>
           </div>
           <Link href="/dashboard" className="w-full">
-            <Button className="w-full mt-4">Login as Farmer</Button>
+            <Button className="w-full mt-4">Login</Button>
           </Link>
           <div className="mt-4 text-center text-sm">
             Don&apos;t have an account?{' '}
