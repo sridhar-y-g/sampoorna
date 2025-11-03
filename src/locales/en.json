@@ -237,5 +237,40 @@
         }
       }
     }
+  },
+  "cropDiagnosis": {
+    "pageTitle": "AI Crop Health Diagnosis",
+    "pageDescription": "Upload a photo of an ailing plant for an AI diagnosis.",
+    "form": {
+      "title": "Provide Diagnosis Details",
+      "description": "For the best results, use a clear photo and provide accurate details.",
+      "fileSizeError": "File size must be less than 4MB.",
+      "fileReadError": "Failed to read file.",
+      "photoRequiredError": "Please upload a photo first.",
+      "upload": {
+        "click": "Click to upload",
+        "orDrag": "or drag and drop",
+        "fileTypes": "PNG, JPG, or WEBP (max 4MB)"
+      },
+      "cropName": {
+        "label": "Crop Name",
+        "placeholder": "E.g., Mango, Tomato, Rice",
+        "validation": "Crop name must be at least 2 characters."
+      },
+      "symptoms": {
+        "label": "Describe Symptoms",
+        "placeholder": "E.g., 'Black spots on leaves', 'Yellowing of stem', 'Wilting'",
+        "validation": "Please describe the symptoms in at least 10 characters."
+      },
+      "submitButton": "Get Diagnosis",
+      "loadingButton": "Diagnosing..."
+    },
+    "apiError": "Failed to get diagnosis. Please try again.",
+    "loading": "AI is analyzing your plant photo...",
+    "result": {
+      "title": "Diagnosis Result",
+      "diagnosis": "Diagnosis",
+      "treatment": "Treatment Recommendations"
+    }
   }
 }
