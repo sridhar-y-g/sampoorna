@@ -30,6 +30,5 @@ export const ADMIN_LINKS = [
     { href: '/manage-applications', label: 'Manage Applications', icon: Briefcase },
 ]
 
-export const CROPS = ['Rice', 'Wheat', 'Cotton', 'Sugarcane', 'Maize', 'Soybean', 'Tomato', 'Potato'];
 export const FARMING_STAGES = ['Planting', 'Growing', 'Flowering', 'Harvesting'];
 export const LOCATIONS = ['Mandya', 'Mysuru', 'Bengaluru', 'Hubballi', 'Mangaluru', 'Belagavi'];

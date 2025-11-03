@@ -9,20 +9,28 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { PageHeader } from '@/components/page-header';
 import { getWeatherAdvisory } from '@/lib/actions';
-import { CROPS, FARMING_STAGES } from '@/lib/constants';
+import { FARMING_STAGES } from '@/lib/constants';
 import { Input } from '@/components/ui/input';
-import { Loader2 } from 'lucide-react';
+import { Loader2, CloudSun } from 'lucide-react';
 import type { WeatherAdvisoryOutput } from '@/ai/flows/weather-advisory';
+import { useTranslation } from '@/hooks/use-translation';
 
-const formSchema = z.object({
-  cropType: z.string().min(1, 'Please select a crop.'),
-  location: z.string().min(2, 'Location is required.'),
-  farmingStage: z.string().min(1, 'Please select a farming stage.'),
-});
-
-type FormData = z.infer<typeof formSchema>;
+const PageHeaderIcon = () => (
+    <div className="bg-accent rounded-full p-3 mr-4">
+        <CloudSun className="h-6 w-6 text-primary" />
+    </div>
+);
 
 export default function WeatherAdvisoryPage() {
+  const { t } = useTranslation();
+  const formSchema = z.object({
+    cropType: z.string().min(2, t('weatherAdvisory.form.cropType.validation')),
+    location: z.string().min(2, t('weatherAdvisory.form.location.validation')),
+    farmingStage: z.string().min(1, t('weatherAdvisory.form.farmingStage.validation')),
+  });
+  
+  type FormData = z.infer<typeof formSchema>;
+  
   const [advisory, setAdvisory] = useState<WeatherAdvisoryOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -51,15 +59,17 @@ export default function WeatherAdvisoryPage() {
   return (
     <>
       <PageHeader
-        title="AI Weather Advisory"
-        description="Receive localized, crop-specific weather advisories."
-      />
+        title={t('weatherAdvisory.pageTitle')}
+        description={t('weatherAdvisory.pageDescription')}
+      >
+        <PageHeaderIcon />
+      </PageHeader>
       <div className="grid gap-8 md:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Get Your Advisory</CardTitle>
+            <CardTitle>{t('weatherAdvisory.form.title')}</CardTitle>
             <CardDescription>
-              Provide details about your farm to receive a tailored weather advisory.
+              {t('weatherAdvisory.form.description')}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -70,21 +80,10 @@ export default function WeatherAdvisoryPage() {
                   name="cropType"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Crop Type</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select a crop" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          {CROPS.map((crop) => (
-                            <SelectItem key={crop} value={crop}>
-                              {crop}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                      <FormLabel>{t('weatherAdvisory.form.cropType.label')}</FormLabel>
+                      <FormControl>
+                        <Input placeholder={t('weatherAdvisory.form.cropType.placeholder')} {...field} />
+                      </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -94,9 +93,9 @@ export default function WeatherAdvisoryPage() {
                   name="location"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Your Location (e.g., village or district)</FormLabel>
+                      <FormLabel>{t('weatherAdvisory.form.location.label')}</FormLabel>
                       <FormControl>
-                        <Input placeholder="E.g., Srirangapatna" {...field} />
+                        <Input placeholder={t('weatherAdvisory.form.location.placeholder')} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -107,17 +106,17 @@ export default function WeatherAdvisoryPage() {
                   name="farmingStage"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Current Farming Stage</FormLabel>
+                      <FormLabel>{t('weatherAdvisory.form.farmingStage.label')}</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select a stage" />
+                            <SelectValue placeholder={t('weatherAdvisory.form.farmingStage.placeholder')} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
                           {FARMING_STAGES.map((stage) => (
                             <SelectItem key={stage} value={stage}>
-                              {stage}
+                              {t(`weatherAdvisory.farmingStages.${stage.toLowerCase()}`)}
                             </SelectItem>
                           ))}
                         </SelectContent>
@@ -130,10 +129,10 @@ export default function WeatherAdvisoryPage() {
                    {isLoading ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Generating...
+                      {t('weatherAdvisory.form.loadingButton')}
                     </>
                   ) : (
-                    'Get Advisory'
+                    t('weatherAdvisory.form.submitButton')
                   )}
                 </Button>
               </form>
@@ -145,9 +144,9 @@ export default function WeatherAdvisoryPage() {
             {isLoading && (
                 <Card>
                 <CardContent className="pt-6">
-                    <div className="flex flex-col items-center justify-center space-y-4">
+                    <div className="flex flex-col items-center justify-center space-y-4 min-h-[200px]">
                         <Loader2 className="h-12 w-12 animate-spin text-primary" />
-                        <p className="text-muted-foreground">Checking the weather and preparing your advisory...</p>
+                        <p className="text-muted-foreground">{t('weatherAdvisory.loading')}</p>
                     </div>
                 </CardContent>
                 </Card>
@@ -155,7 +154,7 @@ export default function WeatherAdvisoryPage() {
             {advisory && (
                 <Card className="bg-accent/50 border-accent">
                 <CardHeader>
-                    <CardTitle className="font-headline text-2xl text-primary">Your Weather Advisory</CardTitle>
+                    <CardTitle className="font-headline text-2xl text-primary">{t('weatherAdvisory.result.title')}</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <p className="whitespace-pre-wrap">{advisory.advisory}</p>

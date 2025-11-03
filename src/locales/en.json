@@ -136,5 +136,40 @@
       "titleForSpeech": "Price prediction for {{crop}} in {{location}} on {{date}}",
       "forecast": "Forecast"
     }
+  },
+  "weatherAdvisory": {
+    "pageTitle": "AI Weather Advisory",
+    "pageDescription": "Receive localized, crop-specific weather advisories.",
+    "form": {
+      "title": "Get Your Advisory",
+      "description": "Provide details about your farm to receive a tailored weather advisory.",
+      "cropType": {
+        "label": "Crop Type",
+        "placeholder": "E.g., Rice, Wheat, Maize",
+        "validation": "Crop type must be at least 2 characters."
+      },
+      "location": {
+        "label": "Your Location (e.g., village or district)",
+        "placeholder": "E.g., Srirangapatna",
+        "validation": "Location is required."
+      },
+      "farmingStage": {
+        "label": "Current Farming Stage",
+        "placeholder": "Select a stage",
+        "validation": "Please select a farming stage."
+      },
+      "submitButton": "Get Advisory",
+      "loadingButton": "Generating..."
+    },
+    "loading": "Checking the weather and preparing your advisory...",
+    "result": {
+      "title": "Your Weather Advisory"
+    },
+    "farmingStages": {
+      "planting": "Planting",
+      "growing": "Growing",
+      "flowering": "Flowering",
+      "harvesting": "Harvesting"
+    }
   }
 }
