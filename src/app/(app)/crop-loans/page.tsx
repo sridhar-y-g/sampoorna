@@ -14,9 +14,11 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useTranslation } from '@/hooks/use-translation';
+import { useRouter } from 'next/navigation';
 
 export default function CropLoansPage() {
   const { t } = useTranslation();
+  const router = useRouter();
 
   const loanData = [
     {
@@ -33,6 +35,7 @@ export default function CropLoansPage() {
         'cropLoans.loans.kcc.eligibility.1',
         'cropLoans.loans.kcc.eligibility.2',
       ],
+      officialLink: 'https://www.nabard.org/content.aspx?id=517'
     },
     {
       id: 'gold-loan',
@@ -47,6 +50,7 @@ export default function CropLoansPage() {
           'cropLoans.loans.gold-loan.eligibility.0',
           'cropLoans.loans.gold-loan.eligibility.1'
       ],
+      officialLink: 'https://sbi.co.in/web/agri-rural/agriculture-banking/agri-gold-loan'
     },
     {
       id: 'tractor-loan',
@@ -61,6 +65,7 @@ export default function CropLoansPage() {
           'cropLoans.loans.tractor-loan.eligibility.0',
           'cropLoans.loans.tractor-loan.eligibility.1'
       ],
+      officialLink: 'https://www.hdfcbank.com/personal/borrow/popular-loans/tractor-loan'
     },
     {
       id: 'solar-pump-loan',
@@ -75,6 +80,7 @@ export default function CropLoansPage() {
           'cropLoans.loans.solar-pump-loan.eligibility.0',
           'cropLoans.loans.solar-pump-loan.eligibility.1',
       ],
+      officialLink: '#'
     },
     {
       id: 'warehouse-receipt-loan',
@@ -88,8 +94,18 @@ export default function CropLoansPage() {
       eligibilityKeys: [
           'cropLoans.loans.warehouse-receipt-loan.eligibility.0',
       ],
+      officialLink: '#'
     },
   ];
+
+  const handleApplyNow = () => {
+    router.push('/manage-applications');
+  };
+
+  const handleOfficialLink = (url: string) => {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
 
   return (
     <>
@@ -138,8 +154,8 @@ export default function CropLoansPage() {
                 </div>
             </CardContent>
             <CardFooter className="bg-muted/50 p-4 mt-auto flex gap-2">
-              <Button className="w-full bg-amber-300 hover:bg-amber-400 text-amber-900">{t('cropLoans.applyNow')}</Button>
-              <Button variant="outline" className="w-full">
+              <Button className="w-full bg-amber-300 hover:bg-amber-400 text-amber-900" onClick={handleApplyNow}>{t('cropLoans.applyNow')}</Button>
+              <Button variant="outline" className="w-full" onClick={() => handleOfficialLink(loan.officialLink)}>
                 {t('cropLoans.officialLink')} <ExternalLink className="ml-2 h-4 w-4" />
               </Button>
             </CardFooter>
