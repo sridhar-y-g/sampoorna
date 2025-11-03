@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -11,6 +12,7 @@ import {
 import { PageHeader } from '@/components/page-header';
 import type { Scheme } from '@/lib/definitions';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { ExternalLink } from 'lucide-react';
 
 const schemesData: Scheme[] = [
   {
@@ -21,6 +23,7 @@ const schemesData: Scheme[] = [
     eligibility: 'All farmer families with cultivable land.',
     benefits: ['₹6,000 per year in three equal installments.'],
     image: PlaceHolderImages.find(img => img.id === 'scheme-1')?.imageUrl || '',
+    officialLink: 'https://pmkisan.gov.in/',
   },
   {
     id: 'pmksy',
@@ -30,6 +33,7 @@ const schemesData: Scheme[] = [
     eligibility: 'All farmers.',
     benefits: ['Subsidies on micro-irrigation systems like drips and sprinklers.'],
     image: PlaceHolderImages.find(img => img.id === 'scheme-2')?.imageUrl || '',
+    officialLink: 'https://pmksy.gov.in/',
   },
   {
     id: 'shc',
@@ -39,6 +43,7 @@ const schemesData: Scheme[] = [
     eligibility: 'All farmers.',
     benefits: ['Soil health card and crop-wise fertilizer recommendations.'],
     image: PlaceHolderImages.find(img => img.id === 'scheme-3')?.imageUrl || '',
+    officialLink: 'https://soilhealth.dac.gov.in/',
   },
   {
     id: 'pmfby',
@@ -47,6 +52,7 @@ const schemesData: Scheme[] = [
     eligibility: 'All farmers including sharecroppers and tenant farmers growing notified crops in notified areas.',
     benefits: ['Financial support against crop loss due to natural calamities, pests or diseases.'],
     image: PlaceHolderImages.find(img => img.id === 'scheme-4')?.imageUrl || '',
+    officialLink: 'https://pmfby.gov.in/',
   }
 ];
 
@@ -83,8 +89,13 @@ export default function SchemesPage() {
                 <p className="text-sm text-muted-foreground">{scheme.eligibility}</p>
               </div>
             </CardContent>
-            <CardFooter>
-              <Button className="w-full">Apply Now</Button>
+            <CardFooter className="bg-muted/50 p-4 mt-auto flex gap-2">
+                <Button className="w-full bg-amber-300 hover:bg-amber-400 text-amber-900">Apply Now</Button>
+                <Button variant="outline" className="w-full" asChild>
+                    <Link href={scheme.officialLink} target="_blank" rel="noopener noreferrer">
+                        Official Link <ExternalLink className="ml-2 h-4 w-4" />
+                    </Link>
+                </Button>
             </CardFooter>
           </Card>
         ))}

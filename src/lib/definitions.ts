@@ -5,4 +5,5 @@ export type Scheme = {
   eligibility: string;
   benefits: string[];
   image: string;
+  officialLink: string;
 };
