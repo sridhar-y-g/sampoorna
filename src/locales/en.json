@@ -408,5 +408,27 @@
         "title": "Recommended Next Steps"
       }
     }
+  },
+  "profile": {
+    "pageTitle": "Profile",
+    "pageDescription": "View and manage your profile information.",
+    "form": {
+      "title": "Edit Your Profile",
+      "description": "Keep your personal information up to date.",
+      "fileSizeError": "File size must be less than 2MB.",
+      "fileReadError": "Failed to read the file.",
+      "name": {
+        "label": "Full Name",
+        "placeholder": "Enter your full name",
+        "validation": "Name must be at least 2 characters."
+      },
+      "email": {
+        "label": "Email Address",
+        "placeholder": "Enter your email address",
+        "validation": "Please enter a valid email."
+      },
+      "submitButton": "Save Changes",
+      "loadingButton": "Saving..."
+    }
   }
 }
