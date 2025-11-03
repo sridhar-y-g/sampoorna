@@ -14,9 +14,9 @@ export function LeafIcon(props: SVGProps<SVGSVGElement>) {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <path d="M7 20h10" />
-      <path d="M10 20c5.5-16 0-16-5-5" />
-      <path d="M14 20c-5.5-16 0-16 5-5" />
+      <path d="M11 20A7 7 0 0 1 4 13V8a5 5 0 0 1 5-5h1" />
+      <path d="M11 20v-4" />
+      <path d="M15 20a7 7 0 0 0-7-7" />
     </svg>
   );
 }
