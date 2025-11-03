@@ -107,8 +107,16 @@
         "description": "AI search for govt. subsidies."
       },
       "aiFertilizerAdvisor": {
-        "title": "AI Fertilizer Advisor & Info",
+        "title": "AI Fertilizer Advisor",
         "description": "AI fertilizer advice & general info."
+      },
+      "cropInsurance": {
+        "title": "Crop Insurance",
+        "description": "Get AI damage assessment for claims."
+      },
+      "manageApplications": {
+        "title": "Manage Applications",
+        "description": "View and process loan applications."
       }
     }
   },

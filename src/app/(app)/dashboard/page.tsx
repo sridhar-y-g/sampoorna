@@ -81,6 +81,8 @@ export default function Dashboard() {
     { href: "/farming-tips", titleKey: "dashboard.cards.aiFarmingTips.title", descriptionKey: "dashboard.cards.aiFarmingTips.description", icon: featureLinks.find(l => l.href === '/farming-tips')?.icon },
     { href: "/subsidy-finder", titleKey: "dashboard.cards.subsidyFinder.title", descriptionKey: "dashboard.cards.subsidyFinder.description", icon: featureLinks.find(l => l.href === '/subsidy-finder')?.icon },
     { href: "/fertilizers", titleKey: "dashboard.cards.aiFertilizerAdvisor.title", descriptionKey: "dashboard.cards.aiFertilizerAdvisor.description", icon: featureLinks.find(l => l.href === '/fertilizers')?.icon },
+    { href: "/crop-insurance", titleKey: "dashboard.cards.cropInsurance.title", descriptionKey: "dashboard.cards.cropInsurance.description", icon: featureLinks.find(l => l.href === '/crop-insurance')?.icon },
+    { href: "/manage-applications", titleKey: "dashboard.cards.manageApplications.title", descriptionKey: "dashboard.cards.manageApplications.description", icon: featureLinks.find(l => l.href === '/manage-applications')?.icon },
   ]
 
   return (
@@ -94,7 +96,7 @@ export default function Dashboard() {
             <Card key={card.href} className="hover:shadow-lg transition-shadow duration-300 flex flex-col">
               <CardHeader>
                 <div className="flex items-center justify-between mb-2">
-                    <CardTitle className="text-xl font-headline font-medium text-primary">
+                    <CardTitle className="text-xl font-headline font-bold text-primary">
                         {t(card.titleKey)}
                     </CardTitle>
                     {Icon && <Icon className="h-6 w-6 text-muted-foreground" />}
