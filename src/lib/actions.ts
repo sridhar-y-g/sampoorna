@@ -20,6 +20,11 @@ import {
   type MarketPriceForecastInput,
   type MarketPriceForecastOutput,
 } from '@/ai/flows/market-price-forecasting';
+import {
+  textToSpeech as textToSpeechFlow,
+  type TextToSpeechInput,
+  type TextToSpeechOutput,
+} from '@/ai/flows/text-to-speech';
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
 
@@ -53,4 +58,11 @@ export async function getMarketPriceForecast(
   const result = await getMarketPriceForecastFlow(input);
   revalidatePath('/market-price');
   return result;
+}
+
+export async function textToSpeech(
+    input: TextToSpeechInput,
+): Promise<TextToSpeechOutput> {
+    const result = await textToSpeechFlow(input);
+    return result;
 }
