@@ -1,0 +1,69 @@
+{
+  "cropLoans": {
+    "pageTitle": "Crop Loan Options",
+    "pageDescription": "Find the best financing solutions for your agricultural needs.",
+    "interestRate": "Interest Rate",
+    "maxAmount": "Max Amount",
+    "tenure": "Tenure",
+    "eligibility": "Eligibility",
+    "applyNow": "Apply Now",
+    "officialLink": "Official Link",
+    "loans": {
+      "kcc": {
+        "title": "Kisan Credit Card (KCC)",
+        "provider": "By National Bank for Agriculture and Rural Development (NABARD)",
+        "interestRate": "7% p.a. (subject to govt. subsidies)",
+        "maxAmount": "Up to ₹3 lakhs",
+        "tenure": "Up to 5 years",
+        "eligibility": [
+          "All farmers - individuals/joint cultivators",
+          "Tenant farmers, oral lessees & sharecroppers",
+          "SHGs or Joint Liability Groups of farmers"
+        ]
+      },
+      "gold-loan": {
+        "title": "Agri Gold Loan",
+        "provider": "By State Bank of India (SBI)",
+        "interestRate": "From 9.95% p.a.",
+        "maxAmount": "Up to ₹50 lakhs",
+        "tenure": "Up to 3 years",
+        "eligibility": [
+          "Farmers owning gold ornaments",
+          "Minimum 18 years of age"
+        ]
+      },
+      "tractor-loan": {
+        "title": "Tractor Loan",
+        "provider": "By HDFC Bank",
+        "interestRate": "Varies (check with bank)",
+        "maxAmount": "Up to 90% of tractor cost",
+        "tenure": "1 to 7 years",
+        "eligibility": [
+          "Minimum 2 acres of land ownership",
+          "Regular income source"
+        ]
+      },
+      "solar-pump-loan": {
+        "title": "Solar Pump Set Loan",
+        "provider": "Multiple banks under government schemes",
+        "interestRate": "Varies (Subsidized)",
+        "maxAmount": "Up to 90% of the cost",
+        "tenure": "Up to 10 years",
+        "eligibility": [
+          "Farmers with land records",
+          "Small & marginal farmers prioritized"
+        ]
+      },
+      "warehouse-receipt-loan": {
+        "title": "Warehouse Receipt Loan",
+        "provider": "By various commercial banks",
+        "interestRate": "Varies",
+        "maxAmount": "Up to 80% of produce market value",
+        "tenure": "Up to 12 months",
+        "eligibility": [
+          "Produce stored in registered warehouses"
+        ]
+      }
+    }
+  }
+}

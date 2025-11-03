@@ -18,6 +18,7 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { UserNav } from './user-nav';
 import { NAV_LINKS } from '@/lib/constants';
 import { LeafIcon } from '../icons';
+import { LanguageSwitcher } from '../language-switcher';
 
 export function AppHeader() {
   return (
@@ -65,6 +66,7 @@ export function AppHeader() {
           className="w-full rounded-lg bg-background pl-8 md:w-[200px] lg:w-[336px]"
         />
       </div>
+      <LanguageSwitcher />
       <div className="ml-4">
         <UserNav />
       </div>
