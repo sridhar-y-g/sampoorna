@@ -22,7 +22,7 @@ const PageHeaderIcon = () => (
 );
 
 export default function WeatherAdvisoryPage() {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const formSchema = z.object({
     cropType: z.string().min(2, t('weatherAdvisory.form.cropType.validation')),
     location: z.string().min(2, t('weatherAdvisory.form.location.validation')),
@@ -47,7 +47,7 @@ export default function WeatherAdvisoryPage() {
     setIsLoading(true);
     setAdvisory(null);
     try {
-      const result = await getWeatherAdvisory(values);
+      const result = await getWeatherAdvisory({ ...values, language });
       setAdvisory(result);
     } catch (error) {
       console.error('Error getting weather advisory:', error);

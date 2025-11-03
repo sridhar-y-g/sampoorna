@@ -1,4 +1,3 @@
-// src/ai/flows/weather-advisory.ts
 'use server';
 /**
  * @fileOverview An AI agent that provides localized, crop-specific weather advisories.
@@ -15,6 +14,7 @@ const WeatherAdvisoryInputSchema = z.object({
   cropType: z.string().describe('The type of crop.'),
   location: z.string().describe('The location of the farm.'),
   farmingStage: z.string().describe('The current farming stage (e.g., planting, growing, harvesting).'),
+  language: z.string().describe('The language for the response (e.g., "en", "hi", "kn").'),
 });
 export type WeatherAdvisoryInput = z.infer<typeof WeatherAdvisoryInputSchema>;
 
@@ -34,6 +34,8 @@ const prompt = ai.definePrompt({
   prompt: `You are an expert agricultural advisor providing weather advisories to farmers.
 
   Provide a weather advisory for the following:
+
+  Respond entirely in the following language: {{{language}}}.
 
   Crop Type: {{{cropType}}}
   Location: {{{location}}}
