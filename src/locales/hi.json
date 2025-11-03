@@ -430,5 +430,18 @@
       "submitButton": "बदलाव सहेजें",
       "loadingButton": "सहेज रहा है..."
     }
+  },
+  "settings": {
+    "pageTitle": "सेटिंग्स",
+    "pageDescription": "अपने एप्लिकेशन सेटिंग्स कॉन्फ़िगर करें।",
+    "theme": {
+      "title": "दिखावट",
+      "description": "ऐप के लुक और फील को कस्टमाइज़ करें।",
+      "label": "थीम",
+      "selectPlaceholder": "थीम चुनें",
+      "light": "लाइट",
+      "dark": "डार्क",
+      "system": "सिस्टम"
+    }
   }
 }

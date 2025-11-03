@@ -430,5 +430,18 @@
       "submitButton": "Save Changes",
       "loadingButton": "Saving..."
     }
+  },
+  "settings": {
+    "pageTitle": "Settings",
+    "pageDescription": "Configure your application settings.",
+    "theme": {
+      "title": "Appearance",
+      "description": "Customize the look and feel of the app.",
+      "label": "Theme",
+      "selectPlaceholder": "Select theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    }
   }
 }
