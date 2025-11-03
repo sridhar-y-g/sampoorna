@@ -29,6 +29,24 @@
       "description": "A placeholder image showing a lush green leaf, inviting users to upload a photo for diagnosis.",
       "imageUrl": "https://images.unsplash.com/photo-1524055988636-436cfa46e59e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z3JlZW4lMjBsZWFmfGVufDB8fHx8MTc2MjE5NDU3OXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "green leaf"
+    },
+    {
+      "id": "loan-kcc",
+      "description": "A hand holding a credit card over a payment terminal.",
+      "imageUrl": "https://images.unsplash.com/photo-1715635845679-f44947f29383?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjcmVkaXQlMjBjYXJkJTIwcGF5bWVudHxlbnwwfHx8fDE3NjIxOTc5NTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "credit card payment"
+    },
+    {
+      "id": "loan-gold",
+      "description": "A stack of gold coins.",
+      "imageUrl": "https://images.unsplash.com/photo-1738594399130-9bab1808f8dc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxnb2xkJTIwY29pbnMlMjBzdGFja3xlbnwwfHx8fDE3NjIxOTc5NTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gold coins stack"
+    },
+    {
+      "id": "loan-tractor",
+      "description": "A woman standing next to a tractor in a field.",
+      "imageUrl": "https://images.unsplash.com/photo-1609252285522-ed0ebdd43551?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b21hbiUyMHRyYWN0b3J8ZW58MHx8fHwxNzYyMTk3OTU2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman tractor"
     }
   ]
 }
