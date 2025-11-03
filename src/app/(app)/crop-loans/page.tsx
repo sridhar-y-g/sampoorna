@@ -16,77 +16,77 @@ import { Badge } from '@/components/ui/badge';
 import { useTranslation } from '@/hooks/use-translation';
 
 export default function CropLoansPage() {
-  const { t, T } = useTranslation();
+  const { t } = useTranslation();
 
   const loanData = [
     {
       id: 'kcc',
-      title: 'Kisan Credit Card (KCC)',
-      provider: 'By National Bank for Agriculture and Rural Development (NABARD)',
+      titleKey: 'cropLoans.loans.kcc.title',
+      providerKey: 'cropLoans.loans.kcc.provider',
       image: PlaceHolderImages.find(img => img.id === 'loan-kcc')?.imageUrl || '',
       imageHint: 'credit card payment',
-      interestRate: '7% p.a. (subject to govt. subsidies)',
-      maxAmount: 'Up to ₹3 lakhs',
-      tenure: 'Up to 5 years',
-      eligibility: [
-        'All farmers - individuals/joint cultivators',
-        'Tenant farmers, oral lessees & sharecroppers',
-        'SHGs or Joint Liability Groups of farmers',
+      interestRateKey: 'cropLoans.loans.kcc.interestRate',
+      maxAmountKey: 'cropLoans.loans.kcc.maxAmount',
+      tenureKey: 'cropLoans.loans.kcc.tenure',
+      eligibilityKeys: [
+        'cropLoans.loans.kcc.eligibility.0',
+        'cropLoans.loans.kcc.eligibility.1',
+        'cropLoans.loans.kcc.eligibility.2',
       ],
     },
     {
       id: 'gold-loan',
-      title: 'Agri Gold Loan',
-      provider: 'By State Bank of India (SBI)',
+      titleKey: 'cropLoans.loans.gold-loan.title',
+      providerKey: 'cropLoans.loans.gold-loan.provider',
       image: PlaceHolderImages.find(img => img.id === 'loan-gold')?.imageUrl || '',
       imageHint: 'gold coins stack',
-      interestRate: 'From 9.95% p.a.',
-      maxAmount: 'Up to ₹50 lakhs',
-      tenure: 'Up to 3 years',
-      eligibility: [
-          'Farmers owning gold ornaments',
-          'Minimum 18 years of age'
+      interestRateKey: 'cropLoans.loans.gold-loan.interestRate',
+      maxAmountKey: 'cropLoans.loans.gold-loan.maxAmount',
+      tenureKey: 'cropLoans.loans.gold-loan.tenure',
+      eligibilityKeys: [
+          'cropLoans.loans.gold-loan.eligibility.0',
+          'cropLoans.loans.gold-loan.eligibility.1'
       ],
     },
     {
       id: 'tractor-loan',
-      title: 'Tractor Loan',
-      provider: 'By HDFC Bank',
+      titleKey: 'cropLoans.loans.tractor-loan.title',
+      providerKey: 'cropLoans.loans.tractor-loan.provider',
       image: PlaceHolderImages.find(img => img.id === 'loan-tractor')?.imageUrl || '',
       imageHint: 'woman on tractor',
-      interestRate: 'Varies (check with bank)',
-      maxAmount: 'Up to 90% of tractor cost',
-      tenure: '1 to 7 years',
-      eligibility: [
-          'Minimum 2 acres of land ownership',
-          'Regular income source'
+      interestRateKey: 'cropLoans.loans.tractor-loan.interestRate',
+      maxAmountKey: 'cropLoans.loans.tractor-loan.maxAmount',
+      tenureKey: 'cropLoans.loans.tractor-loan.tenure',
+      eligibilityKeys: [
+          'cropLoans.loans.tractor-loan.eligibility.0',
+          'cropLoans.loans.tractor-loan.eligibility.1'
       ],
     },
     {
       id: 'solar-pump-loan',
-      title: 'Solar Pump Set Loan',
-      provider: 'Multiple banks under government schemes',
+      titleKey: 'cropLoans.loans.solar-pump-loan.title',
+      providerKey: 'cropLoans.loans.solar-pump-loan.provider',
       image: PlaceHolderImages.find(img => img.id === 'loan-solar-pump')?.imageUrl || '',
       imageHint: 'solar panels farm',
-      interestRate: 'Varies (Subsidized)',
-      maxAmount: 'Up to 90% of the cost',
-      tenure: 'Up to 10 years',
-      eligibility: [
-          'Farmers with land records',
-          'Small & marginal farmers prioritized',
+      interestRateKey: 'cropLoans.loans.solar-pump-loan.interestRate',
+      maxAmountKey: 'cropLoans.loans.solar-pump-loan.maxAmount',
+      tenureKey: 'cropLoans.loans.solar-pump-loan.tenure',
+      eligibilityKeys: [
+          'cropLoans.loans.solar-pump-loan.eligibility.0',
+          'cropLoans.loans.solar-pump-loan.eligibility.1',
       ],
     },
     {
       id: 'warehouse-receipt-loan',
-      title: 'Warehouse Receipt Loan',
-      provider: 'By various commercial banks',
+      titleKey: 'cropLoans.loans.warehouse-receipt-loan.title',
+      providerKey: 'cropLoans.loans.warehouse-receipt-loan.provider',
       image: PlaceHolderImages.find(img => img.id === 'loan-warehouse')?.imageUrl || '',
       imageHint: 'warehouse grain sacks',
-      interestRate: 'Varies',
-      maxAmount: 'Up to 80% of produce market value',
-      tenure: 'Up to 12 months',
-      eligibility: [
-          'Produce stored in registered warehouses',
+      interestRateKey: 'cropLoans.loans.warehouse-receipt-loan.interestRate',
+      maxAmountKey: 'cropLoans.loans.warehouse-receipt-loan.maxAmount',
+      tenureKey: 'cropLoans.loans.warehouse-receipt-loan.tenure',
+      eligibilityKeys: [
+          'cropLoans.loans.warehouse-receipt-loan.eligibility.0',
       ],
     },
   ];
@@ -108,39 +108,39 @@ export default function CropLoansPage() {
                 <div className="relative aspect-video w-full mb-4">
                     <Image
                         src={loan.image}
-                        alt={T(`cropLoans.loans.${loan.id}.title`)}
+                        alt={t(loan.titleKey)}
                         fill
                         className="rounded-md object-cover"
                         data-ai-hint={loan.imageHint}
                     />
                 </div>
-                <CardTitle className="font-headline text-2xl text-primary"><T>{`cropLoans.loans.${loan.id}.title`}</T></CardTitle>
-                <CardDescription><T>{`cropLoans.loans.${loan.id}.provider`}</T></CardDescription>
+                <CardTitle className="font-headline text-2xl text-primary">{t(loan.titleKey)}</CardTitle>
+                <CardDescription>{t(loan.providerKey)}</CardDescription>
             </CardHeader>
             <CardContent className="flex-grow space-y-4">
                 <div>
-                    <h4 className="font-semibold text-sm"><T>cropLoans.interestRate</T></h4>
-                    <Badge variant="secondary" className="bg-green-100 text-green-800"><T>{`cropLoans.loans.${loan.id}.interestRate`}</T></Badge>
+                    <h4 className="font-semibold text-sm">{t('cropLoans.interestRate')}</h4>
+                    <Badge variant="secondary" className="bg-green-100 text-green-800">{t(loan.interestRateKey)}</Badge>
                 </div>
                 <div>
-                    <h4 className="font-semibold text-sm"><T>cropLoans.maxAmount</T></h4>
-                    <p className="text-sm text-muted-foreground"><T>{`cropLoans.loans.${loan.id}.maxAmount`}</T></p>
+                    <h4 className="font-semibold text-sm">{t('cropLoans.maxAmount')}</h4>
+                    <p className="text-sm text-muted-foreground">{t(loan.maxAmountKey)}</p>
                 </div>
                 <div>
-                    <h4 className="font-semibold text-sm"><T>cropLoans.tenure</T></h4>
-                    <p className="text-sm text-muted-foreground"><T>{`cropLoans.loans.${loan.id}.tenure`}</T></p>
+                    <h4 className="font-semibold text-sm">{t('cropLoans.tenure')}</h4>
+                    <p className="text-sm text-muted-foreground">{t(loan.tenureKey)}</p>
                 </div>
                 <div>
-                    <h4 className="font-semibold text-sm"><T>cropLoans.eligibility</T></h4>
+                    <h4 className="font-semibold text-sm">{t('cropLoans.eligibility')}</h4>
                     <ul className="list-disc pl-5 text-sm text-muted-foreground">
-                        {loan.eligibility.map((item, index) => <li key={item}><T>{`cropLoans.loans.${loan.id}.eligibility.${index}`}</T></li>)}
+                        {loan.eligibilityKeys.map((itemKey) => <li key={itemKey}>{t(itemKey)}</li>)}
                     </ul>
                 </div>
             </CardContent>
             <CardFooter className="bg-muted/50 p-4 mt-auto flex gap-2">
-              <Button className="w-full bg-amber-300 hover:bg-amber-400 text-amber-900"><T>cropLoans.applyNow</T></Button>
+              <Button className="w-full bg-amber-300 hover:bg-amber-400 text-amber-900">{t('cropLoans.applyNow')}</Button>
               <Button variant="outline" className="w-full">
-                <T>cropLoans.officialLink</T> <ExternalLink className="ml-2 h-4 w-4" />
+                {t('cropLoans.officialLink')} <ExternalLink className="ml-2 h-4 w-4" />
               </Button>
             </CardFooter>
           </Card>

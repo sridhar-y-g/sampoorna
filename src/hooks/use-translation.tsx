@@ -5,15 +5,14 @@ import { useLanguage } from '@/context/language-provider';
 import get from 'lodash/get';
 
 export function useTranslation() {
-  const { translations } = useLanguage();
+  const { translations, language } = useLanguage();
 
-  const t = (key: string, defaultValue?: string): string => {
-    return get(translations, key, defaultValue ?? key);
-  };
-  
-  const T = ({ children }: { children: string }) => {
-    return <>{t(children)}</>;
-  };
+  const t = React.useCallback(
+    (key: string, defaultValue?: string): string => {
+      return get(translations, key, defaultValue ?? key);
+    },
+    [translations]
+  );
 
-  return { t, T };
+  return { t, language };
 }
