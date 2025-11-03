@@ -13,13 +13,12 @@ interface LanguageContextType {
   translations: any;
 }
 
-const translations = { en, hi, kn };
+const translationsData = { en, hi, kn };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>('en');
-  const [currentTranslations, setCurrentTranslations] = useState(translations.en);
 
   useEffect(() => {
     const savedLanguage = localStorage.getItem('language') as Language;
@@ -29,9 +28,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    setCurrentTranslations(translations[language]);
     localStorage.setItem('language', language);
   }, [language]);
+
+  const currentTranslations = translationsData[language];
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, translations: currentTranslations }}>
