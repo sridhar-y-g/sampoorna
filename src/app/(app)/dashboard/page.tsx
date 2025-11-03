@@ -18,24 +18,28 @@ import {
 import { NAV_LINKS } from '@/lib/constants';
 import { useState, useEffect } from 'react';
 import { format } from 'date-fns';
+import { useTranslation } from '@/hooks/use-translation';
 
 const featureLinks = NAV_LINKS.filter(link => link.href !== '/dashboard');
 
-const WelcomeHeader = () => (
+const WelcomeHeader = () => {
+  const { t } = useTranslation();
+  return (
     <div className="flex items-start gap-4 mb-8">
         <div className="bg-accent rounded-full p-3">
             <Home className="h-6 w-6 text-primary" />
         </div>
         <div>
             <h1 className="font-headline text-3xl md:text-4xl font-bold tracking-tight text-primary">
-                Welcome, Farmer!
+                {t('dashboard.welcome.title')}
             </h1>
-            <p className="mt-1 text-lg text-muted-foreground">Your agricultural dashboard for success.</p>
+            <p className="mt-1 text-lg text-muted-foreground">{t('dashboard.welcome.description')}</p>
         </div>
     </div>
-);
+)};
 
 const WeatherWidget = () => {
+  const { t } = useTranslation();
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
@@ -56,8 +60,8 @@ const WeatherWidget = () => {
             <div className="flex-1 flex items-center gap-4">
                 <Sun className="h-12 w-12 text-yellow-500" />
                 <div>
-                    <p className="font-semibold">Highs in the low 80s Fahrenheit (around 27-28 degrees Celsius), lows in the mid-70s Fahrenheit (around 24-25 degrees Celsius)</p>
-                    <p className="text-muted-foreground text-sm">A slight chance of showers, mainly in the afternoons. Total weekly rainfall is expected to be less than half an inch.</p>
+                    <p className="font-semibold">{t('dashboard.weather.summary')}</p>
+                    <p className="text-muted-foreground text-sm">{t('dashboard.weather.details')}</p>
                 </div>
             </div>
         </CardContent>
@@ -67,15 +71,16 @@ const WeatherWidget = () => {
 
 
 export default function Dashboard() {
+  const { t } = useTranslation();
   const cards = [
-    { href: "/crop-loans", title: "Crop Loans", description: "Explore loan options for your crops.", icon: featureLinks.find(l => l.href === '/crop-loans')?.icon },
-    { href: "/market-price", title: "Market Prices", description: "Get price forecasts for your produce.", icon: featureLinks.find(l => l.href === '/market-price')?.icon },
-    { href: "/weather-advisory", title: "Weather Advisory", description: "Stay updated on weather conditions.", icon: featureLinks.find(l => l.href === '/weather-advisory')?.icon },
-    { href: "/schemes", title: "Government Schemes", description: "Discover beneficial government programs.", icon: featureLinks.find(l => l.href === '/schemes')?.icon },
-    { href: "/crop-diagnosis", title: "Crop Health Diagnosis", description: "Diagnose plant issues with AI.", icon: featureLinks.find(l => l.href === '/crop-diagnosis')?.icon },
-    { href: "/farming-tips", title: "AI Farming Tips", description: "AI advice for your farm stage.", icon: featureLinks.find(l => l.href === '/farming-tips')?.icon },
-    { href: "/subsidy-finder", title: "Subsidy Finder", description: "AI search for govt. subsidies.", icon: featureLinks.find(l => l.href === '/subsidy-finder')?.icon },
-    { href: "/fertilizers", title: "AI Fertilizer Advisor & Info", description: "AI fertilizer advice & general info.", icon: featureLinks.find(l => l.href === '/fertilizers')?.icon },
+    { href: "/crop-loans", titleKey: "dashboard.cards.cropLoans.title", descriptionKey: "dashboard.cards.cropLoans.description", icon: featureLinks.find(l => l.href === '/crop-loans')?.icon },
+    { href: "/market-price", titleKey: "dashboard.cards.marketPrices.title", descriptionKey: "dashboard.cards.marketPrices.description", icon: featureLinks.find(l => l.href === '/market-price')?.icon },
+    { href: "/weather-advisory", titleKey: "dashboard.cards.weatherAdvisory.title", descriptionKey: "dashboard.cards.weatherAdvisory.description", icon: featureLinks.find(l => l.href === '/weather-advisory')?.icon },
+    { href: "/schemes", titleKey: "dashboard.cards.governmentSchemes.title", descriptionKey: "dashboard.cards.governmentSchemes.description", icon: featureLinks.find(l => l.href === '/schemes')?.icon },
+    { href: "/crop-diagnosis", titleKey: "dashboard.cards.cropHealthDiagnosis.title", descriptionKey: "dashboard.cards.cropHealthDiagnosis.description", icon: featureLinks.find(l => l.href === '/crop-diagnosis')?.icon },
+    { href: "/farming-tips", titleKey: "dashboard.cards.aiFarmingTips.title", descriptionKey: "dashboard.cards.aiFarmingTips.description", icon: featureLinks.find(l => l.href === '/farming-tips')?.icon },
+    { href: "/subsidy-finder", titleKey: "dashboard.cards.subsidyFinder.title", descriptionKey: "dashboard.cards.subsidyFinder.description", icon: featureLinks.find(l => l.href === '/subsidy-finder')?.icon },
+    { href: "/fertilizers", titleKey: "dashboard.cards.aiFertilizerAdvisor.title", descriptionKey: "dashboard.cards.aiFertilizerAdvisor.description", icon: featureLinks.find(l => l.href === '/fertilizers')?.icon },
   ]
 
   return (
@@ -90,18 +95,18 @@ export default function Dashboard() {
               <CardHeader>
                 <div className="flex items-center justify-between mb-2">
                     <CardTitle className="text-xl font-headline font-medium text-primary">
-                        {card.title}
+                        {t(card.titleKey)}
                     </CardTitle>
                     {Icon && <Icon className="h-6 w-6 text-muted-foreground" />}
                 </div>
                 <CardDescription className="text-sm text-muted-foreground">
-                    {card.description}
+                    {t(card.descriptionKey)}
                 </CardDescription>
               </CardHeader>
               <CardContent className="mt-auto">
                 <Button asChild variant="outline" className="w-full group">
                   <Link href={card.href}>
-                    View Details
+                    {t('dashboard.viewDetails')}
                     <ArrowUpRight className="ml-2 h-4 w-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                   </Link>
                 </Button>

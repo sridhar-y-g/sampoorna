@@ -1,3 +1,4 @@
+
 {
   "cropLoans": {
     "pageTitle": "Crop Loan Options",
@@ -63,6 +64,51 @@
         "eligibility": [
           "Produce stored in registered warehouses"
         ]
+      }
+    }
+  },
+  "dashboard": {
+    "welcome": {
+      "title": "Welcome, Farmer!",
+      "description": "Your agricultural dashboard for success."
+    },
+    "weather": {
+        "summary": "Highs in the low 80s Fahrenheit (around 27-28 degrees Celsius), lows in the mid-70s Fahrenheit (around 24-25 degrees Celsius)",
+        "details": "A slight chance of showers, mainly in the afternoons. Total weekly rainfall is expected to be less than half an inch."
+    },
+    "viewDetails": "View Details",
+    "cards": {
+      "cropLoans": {
+        "title": "Crop Loans",
+        "description": "Explore loan options for your crops."
+      },
+      "marketPrices": {
+        "title": "Market Prices",
+        "description": "Get price forecasts for your produce."
+      },
+      "weatherAdvisory": {
+        "title": "Weather Advisory",
+        "description": "Stay updated on weather conditions."
+      },
+      "governmentSchemes": {
+        "title": "Government Schemes",
+        "description": "Discover beneficial government programs."
+      },
+      "cropHealthDiagnosis": {
+        "title": "Crop Health Diagnosis",
+        "description": "Diagnose plant issues with AI."
+      },
+      "aiFarmingTips": {
+        "title": "AI Farming Tips",
+        "description": "AI advice for your farm stage."
+      },
+      "subsidyFinder": {
+        "title": "Subsidy Finder",
+        "description": "AI search for govt. subsidies."
+      },
+      "aiFertilizerAdvisor": {
+        "title": "AI Fertilizer Advisor & Info",
+        "description": "AI fertilizer advice & general info."
       }
     }
   }
