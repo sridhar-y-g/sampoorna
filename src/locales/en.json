@@ -272,5 +272,44 @@
       "diagnosis": "Diagnosis",
       "treatment": "Treatment Recommendations"
     }
+  },
+  "farmingTips": {
+    "pageTitle": "AI Farming Tips",
+    "pageDescription": "Get personalized AI advice for your farm stage.",
+    "form": {
+      "title": "Get Personalized Tips",
+      "description": "Provide details about your crop and farm to receive tailored advice.",
+      "cropName": {
+        "label": "Crop Name",
+        "placeholder": "E.g., Mango, Cotton, Sugarcane",
+        "validation": "Crop name is required."
+      },
+      "farmingStage": {
+        "label": "Current Farming Stage",
+        "placeholder": "Select a stage",
+        "validation": "Please select a farming stage."
+      },
+      "soilType": {
+        "label": "Soil Type (Optional)",
+        "placeholder": "E.g., Red, Black, Alluvial"
+      },
+      "submitButton": "Get Tips",
+      "loadingButton": "Generating..."
+    },
+    "loading": "AI is crafting your personalized farming tips...",
+    "result": {
+      "title": "Personalized Farming Tips",
+      "category": "Category",
+      "readAloud": "Read Aloud",
+      "reading": "Reading...",
+      "relatedVideos": "Related Videos",
+      "disclaimer": "These AI-generated tips are for guidance. Always consider local conditions and expert advice."
+    },
+    "farmingStages": {
+      "planting": "Planting",
+      "growing": "Growing",
+      "flowering": "Flowering",
+      "harvesting": "Harvesting"
+    }
   }
 }

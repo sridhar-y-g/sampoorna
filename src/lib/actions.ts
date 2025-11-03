@@ -25,6 +25,11 @@ import {
   type TextToSpeechInput,
   type TextToSpeechOutput,
 } from '@/ai/flows/text-to-speech';
+import {
+    getFarmingTips as getFarmingTipsFlow,
+    type FarmingTipsInput,
+    type FarmingTipsOutput,
+} from '@/ai/flows/farming-tips';
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
 
@@ -64,5 +69,13 @@ export async function textToSpeech(
     input: TextToSpeechInput,
 ): Promise<TextToSpeechOutput> {
     const result = await textToSpeechFlow(input);
+    return result;
+}
+
+export async function getFarmingTips(
+    input: FarmingTipsInput,
+): Promise<FarmingTipsOutput> {
+    const result = await getFarmingTipsFlow(input);
+    revalidatePath('/farming-tips');
     return result;
 }
