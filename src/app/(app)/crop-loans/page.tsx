@@ -58,6 +58,33 @@ const loanData = [
         'Regular income source'
     ],
   },
+  {
+    id: 'solar-pump-loan',
+    title: 'Solar Pump Set Loan',
+    provider: 'Multiple banks under government schemes',
+    image: PlaceHolderImages.find(img => img.id === 'loan-solar-pump')?.imageUrl || '',
+    imageHint: 'solar panels farm',
+    interestRate: 'Varies (Subsidized)',
+    maxAmount: 'Up to 90% of the cost',
+    tenure: 'Up to 10 years',
+    eligibility: [
+        'Farmers with land records',
+        'Small & marginal farmers prioritized',
+    ],
+  },
+  {
+    id: 'warehouse-receipt-loan',
+    title: 'Warehouse Receipt Loan',
+    provider: 'By various commercial banks',
+    image: PlaceHolderImages.find(img => img.id === 'loan-warehouse')?.imageUrl || '',
+    imageHint: 'warehouse grain sacks',
+    interestRate: 'Varies',
+    maxAmount: 'Up to 80% of produce market value',
+    tenure: 'Up to 12 months',
+    eligibility: [
+        'Produce stored in registered warehouses',
+    ],
+  },
 ];
 
 

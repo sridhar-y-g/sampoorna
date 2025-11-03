@@ -47,6 +47,18 @@
       "description": "A woman standing next to a tractor in a field.",
       "imageUrl": "https://images.unsplash.com/photo-1609252285522-ed0ebdd43551?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b21hbiUyMHRyYWN0b3J8ZW58MHx8fHwxNzYyMTk3OTU2fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman tractor"
+    },
+    {
+      "id": "loan-solar-pump",
+      "description": "Solar panels in a farm field.",
+      "imageUrl": "https://images.unsplash.com/photo-1606711381828-eca2adb3b180?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzb2xhciUyMHBhbmVscyUyMGZhcm18ZW58MHx8fHwxNzYyMTk4MDk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "solar panels farm"
+    },
+    {
+      "id": "loan-warehouse",
+      "description": "Sacks of grain in a warehouse.",
+      "imageUrl": "https://images.unsplash.com/photo-1569718974246-7b898eae87d3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3YXJlaG91c2UlMjBncmFpbiUyMHNhY2tzfGVufDB8fHx8MTc2MjE5ODA5Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "warehouse grain sacks"
     }
   ]
 }
