@@ -25,6 +25,24 @@
       "imageHint": "fertilizer bags"
     },
     {
+      "id": "scheme-5",
+      "description": "A lush green terraced field, representing sustainable agriculture.",
+      "imageUrl": "https://images.unsplash.com/photo-1594771804886-a933bb2d609b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0cmFjdG9yJTIwZmllbGR8ZW58MHx8fHwxNzYyMTY3NTE4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sustainable agriculture"
+    },
+    {
+      "id": "scheme-6",
+      "description": "Hands holding fresh organic vegetables.",
+      "imageUrl": "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxvcmdhbmljJTIwZmFybWluZ3xlbnwwfHx8fDE3NjIyOTMxNTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "organic farming"
+    },
+    {
+      "id": "scheme-7",
+      "description": "A smiling farmer standing in a field.",
+      "imageUrl": "https://images.unsplash.com/photo-1624806992928-9c7a04a8383d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmYXJtZXIlMjBzb2lsfGVufDB8fHx8MTc2MjE5NTI0OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "happy farmer"
+    },
+    {
       "id": "crop-diagnosis-placeholder",
       "description": "A placeholder image showing a lush green leaf, inviting users to upload a photo for diagnosis.",
       "imageUrl": "https://images.unsplash.com/photo-1524055988636-436cfa46e59e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z3JlZW4lMjBsZWFmfGVufDB8fHx8MTc2MjE5NDU3OXww&ixlib=rb-4.1.0&q=80&w=1080",

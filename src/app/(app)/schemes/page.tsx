@@ -13,6 +13,7 @@ import { PageHeader } from '@/components/page-header';
 import type { Scheme } from '@/lib/definitions';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ExternalLink } from 'lucide-react';
+import { ScrollText } from 'lucide-react';
 
 const schemesData: Scheme[] = [
   {
@@ -53,8 +54,42 @@ const schemesData: Scheme[] = [
     benefits: ['Financial support against crop loss due to natural calamities, pests or diseases.'],
     image: PlaceHolderImages.find(img => img.id === 'scheme-4')?.imageUrl || '',
     officialLink: 'https://pmfby.gov.in/',
+  },
+  {
+    id: 'nmsa',
+    title: 'National Mission for Sustainable Agriculture (NMSA)',
+    description: 'Aims to enhance agricultural productivity especially in rainfed areas focusing on integrated farming, water use efficiency, soil health management.',
+    eligibility: 'All farmers, with a special focus on small and marginal farmers.',
+    benefits: ['Financial assistance for various sustainable practices like organic farming, soil conservation, and water management.'],
+    image: PlaceHolderImages.find(img => img.id === 'scheme-5')?.imageUrl || '',
+    officialLink: 'https://nmsa.dac.gov.in/',
+  },
+  {
+    id: 'pkvy',
+    title: 'Paramparagat Krishi Vikas Yojana (PKVY)',
+    description: 'Promotes organic farming through the adoption of organic village by cluster approach and PGS certification.',
+    eligibility: 'Clusters of farmers who are willing to take up organic farming.',
+    benefits: ['Financial assistance of ₹50,000 per hectare for 3 years for organic inputs, certification, and marketing.'],
+    image: PlaceHolderImages.find(img => img.id === 'scheme-6')?.imageUrl || '',
+    officialLink: 'https://pgsindia-ncof.gov.in/pkvy/index.aspx',
+  },
+  {
+    id: 'kisan-samman',
+    title: 'Kisan Samman Nidhi Yojana',
+    description: 'A central sector scheme with 100% funding from Government of India to supplement the financial needs of the farmers.',
+    eligibility: 'All small and marginal farmer families having a combined land holding/ownership of up to 2 hectares.',
+    benefits: ['Income support of ₹6000 per year in three equal installments.'],
+    image: PlaceHolderImages.find(img => img.id === 'scheme-7')?.imageUrl || '',
+    officialLink: 'https://www.pmkisan.gov.in/',
   }
 ];
+
+const PageHeaderIcon = () => (
+    <div className="bg-accent rounded-full p-3 mr-4">
+        <ScrollText className="h-6 w-6 text-primary" />
+    </div>
+);
+
 
 export default function SchemesPage() {
   return (
@@ -62,7 +97,9 @@ export default function SchemesPage() {
       <PageHeader
         title="Government Scheme Hub"
         description="Discover and learn about relevant central and state government schemes."
-      />
+      >
+        <PageHeaderIcon />
+      </PageHeader>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
         {schemesData.map((scheme) => (
           <Card key={scheme.id} className="flex flex-col">
