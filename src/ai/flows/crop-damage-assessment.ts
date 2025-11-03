@@ -10,7 +10,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const CropDamageAssessmentInputSchema = z.object({
+const CropDamageAssessmentInputSchema = z.object({
   cropType: z.string().describe('The type of crop that was damaged.'),
   location: z.string().describe('The location of the farm (e.g., village, district, state).'),
   incidentDate: z.string().describe('The date the damage-causing incident occurred (e.g., YYYY-MM-DD).'),
@@ -19,7 +19,7 @@ export const CropDamageAssessmentInputSchema = z.object({
 });
 export type CropDamageAssessmentInput = z.infer<typeof CropDamageAssessmentInputSchema>;
 
-export const CropDamageAssessmentOutputSchema = z.object({
+const CropDamageAssessmentOutputSchema = z.object({
   estimatedDamagePercentage: z.number().min(0).max(100).describe('A numerical estimate of the percentage of crop damage, from 0 to 100.'),
   confidence: z.enum(['High', 'Medium', 'Low']).describe('The confidence level of the assessment.'),
   assessmentSummary: z.string().describe('A detailed summary of the damage assessment, referencing simulated satellite and weather data.'),
