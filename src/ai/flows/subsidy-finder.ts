@@ -15,6 +15,7 @@ const FindSubsidiesInputSchema = z.object({
   query: z
     .string()
     .describe("The farmer's natural language query for finding applicable agricultural subsidies."),
+  language: z.string().describe('The language for the response (e.g., "en", "hi", "kn").'),
 });
 export type FindSubsidiesInput = z.infer<typeof FindSubsidiesInputSchema>;
 
@@ -36,6 +37,8 @@ const prompt = ai.definePrompt({
   prompt: `You are an agricultural expert specializing in Indian government subsidies for farmers.
 
 You will use this information to locate all possible applicable subsidies for the farmer.
+
+Respond entirely in the following language: {{{language}}}.
 
 Query: {{{query}}}`,
 });

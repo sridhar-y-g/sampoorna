@@ -311,5 +311,23 @@
       "flowering": "Flowering",
       "harvesting": "Harvesting"
     }
+  },
+  "subsidyFinder": {
+    "pageTitle": "AI Subsidy Finder",
+    "pageDescription": "Use natural language to find applicable agricultural subsidies.",
+    "form": {
+      "title": "Find Your Subsidies",
+      "description": "Describe your farm, crops, and what you're looking for.",
+      "query": {
+        "placeholder": "E.g., 'I am a small farmer in Karnataka growing rice and I need help buying a new tractor.'",
+        "validation": "Please describe your needs in a bit more detail."
+      },
+      "submitButton": "Find Subsidies",
+      "loadingButton": "Searching..."
+    },
+    "loading": "Searching for relevant subsidies...",
+    "result": {
+      "title": "Applicable Subsidies Found"
+    }
   }
 }
