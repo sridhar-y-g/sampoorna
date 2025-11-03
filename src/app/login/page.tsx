@@ -1,3 +1,4 @@
+'use client';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -24,11 +25,11 @@ export default function LoginPage() {
         <CardContent className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
-            <Input id="email" type="email" placeholder="farmer@example.com" value="farmer@example.com" readOnly />
+            <Input id="email" type="email" placeholder="farmer@example.com" defaultValue="farmer@example.com" readOnly={true} />
           </div>
           <div className="space-y-2">
             <Label htmlFor="password">Password</Label>
-            <Input id="password" type="password" value="password" readOnly/>
+            <Input id="password" type="password" defaultValue="password" readOnly={true} />
           </div>
           <Link href="/dashboard" className="w-full">
             <Button className="w-full mt-4">Login</Button>
