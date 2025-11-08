@@ -2,11 +2,9 @@
 import Link from 'next/link';
 import {
   Menu,
-  Search,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTrigger } from '@/components/ui/sheet';
 import { NAV_LINKS } from '@/lib/constants';
 import { LeafIcon } from '../icons';
@@ -50,14 +48,6 @@ export function AppHeader() {
         <h1 className="text-xl font-headline font-bold text-primary">
             Sampoorna Krishi
         </h1>
-      </div>
-      <div className="relative flex-1 md:grow-0 ml-auto">
-        <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-        <Input
-          type="search"
-          placeholder="Search features, schemes..."
-          className="w-full rounded-lg bg-background pl-8 md:w-[200px] lg:w-[336px]"
-        />
       </div>
       <DynamicHeader />
     </header>
