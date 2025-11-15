@@ -32,14 +32,15 @@ body {
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
-    --sidebar-background: 120 20% 96%;
-    --sidebar-foreground: 120 5% 30%;
-    --sidebar-primary: 130 45% 55%;
-    --sidebar-primary-foreground: 130 90% 98%;
-    --sidebar-accent: 120 60% 90%;
-    --sidebar-accent-foreground: 130 40% 25%;
-    --sidebar-border: 120 10% 88%;
-    --sidebar-ring: 130 45% 55%;
+    
+    --sidebar-background: hsl(120 20% 96%);
+    --sidebar-foreground: hsl(120 5% 30%);
+    --sidebar-primary: hsl(130 45% 55%);
+    --sidebar-primary-foreground: hsl(130 90% 98%);
+    --sidebar-accent: hsl(120 60% 90%);
+    --sidebar-accent-foreground: hsl(130 40% 25%);
+    --sidebar-border: hsl(120 10% 88%);
+    --sidebar-ring: hsl(130 45% 55%);
   }
   .dark {
     --background: 120 10% 10%;
@@ -66,14 +67,15 @@ body {
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
-    --sidebar-background: 120 10% 12%;
-    --sidebar-foreground: 120 5% 70%;
-    --sidebar-primary: 130 40% 60%;
-    --sidebar-primary-foreground: 130 100% 10%;
-    --sidebar-accent: 120 10% 20%;
-    --sidebar-accent-foreground: 120 10% 95%;
-    --sidebar-border: 120 10% 25%;
-    --sidebar-ring: 130 40% 60%;
+    
+    --sidebar-background: hsl(120 10% 12%);
+    --sidebar-foreground: hsl(120 5% 70%);
+    --sidebar-primary: hsl(130 40% 60%);
+    --sidebar-primary-foreground: hsl(130 100% 10%);
+    --sidebar-accent: hsl(120 10% 20%);
+    --sidebar-accent-foreground: hsl(120 10% 95%);
+    --sidebar-border: hsl(120 10% 25%);
+    --sidebar-ring: hsl(130 40% 60%);
   }
 }
 
